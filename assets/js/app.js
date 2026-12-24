@@ -12,7 +12,7 @@ const $ = (s) => document.querySelector(s);
 const S = {
   meta: {}, list: [], sources: {}, queries: null, status: {},
   platforms: {}, selected: [], steps: {}, proof: {}, proofDraft: {}, suspicious: {}, queriesUsed: {},
-  account: '', keyId: '', phrase: {}, open: {}, sig: {},
+  account: '', keyId: '', phrase: {}, sig: {},
 };
 const FEATURED = ['entra', 'okta', 'github', 'aws', 'google'];
 const BOX = [['guide', 'Response guide'], ['news', 'Latest security news'], ['status', 'Service status'], ['help', 'Get help'], ['learn', 'Learn more']];
@@ -112,7 +112,6 @@ async function addPlatform(id) {
   if (!S.meta[id] || S.selected.includes(id)) return;
   S.selected.push(id);
   S.steps[id] ||= {};
-  S.open[id] = true;
   renderPicker();
   await loadRules(id);
   if (!S.selected.includes(id)) return;
@@ -242,7 +241,9 @@ function wayRow(pid, p, r) {
     }));
   }
   const proof = S.proof[pid];
-  const proofTxt = r.state === 'closed' ? `Yes, accepted ${fmtBoth(proof.at)}` : 'Not yet';
+  let proofTxt = 'Not yet';
+  if (r.state === 'closed') proofTxt = `Yes, accepted ${fmtBoth(proof.at)}`;
+  else if (proof && proof.accepted) proofTxt = `Proof accepted ${fmtBoth(proof.at)} does not cover this item yet (it must come after every step and clock).`;
   return el('li', { class: `way state-${r.state}`, 'data-way': r.id },
     el('div', { class: 'way-head' }, badge(r.state), el('h4', {}, w.title)),
     r.state === 'unknown' ? el('p', { class: 'warning' }, r.reason) : null,
@@ -398,7 +399,18 @@ function renderAll() {
 function noteText() { return buildNote(S, now(), zoneName()); }
 async function copyText(text, btn) {
   try { await navigator.clipboard.writeText(text); flash(btn, 'Copied'); }
-  catch { flash(btn, 'Copy failed. Select the text and copy it.'); }
+  catch {
+    // Clipboard blocked: show the text, selected, so it can be copied by hand.
+    let box = document.getElementById('copy-fallback');
+    if (!box) {
+      box = el('textarea', { id: 'copy-fallback', class: 'copy-fallback', readonly: true, rows: 12, 'aria-label': 'Text to copy' });
+      (btn?.closest('section') || $('#status').parentElement).append(box);
+    }
+    box.value = text;
+    box.focus();
+    box.select();
+    flash(null, 'Copy was blocked by the browser. The text is selected below: press Ctrl+C or Command+C.');
+  }
 }
 function flash(btn, msg) {
   const status = $('#status');

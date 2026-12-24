@@ -320,3 +320,13 @@ test('live wording check marks found and missing phrases in place, and stays sil
   await expect(page.locator('#pf-entra p.src[data-sid="ms-access-tokens"] .flag-danger').first()).toContainText('was not found today');
   await expect(page.locator('#pf-entra p.src[data-sid="ms-cae"] .phrase-flag')).toHaveCount(0);
 });
+
+test('if the browser blocks the clipboard, the note is shown selected for copying by hand', async ({ page }) => {
+  await open(page);
+  await page.evaluate(() => { Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async () => { throw new Error('blocked'); } } }); });
+  await add(page, 'okta');
+  await page.click('#copy-note');
+  await expect(page.locator('#copy-fallback')).toBeFocused();
+  await expect(page.locator('#copy-fallback')).toHaveValue(/KILLSWITCH HANDOVER NOTE/);
+  await expect(page.locator('#status')).toContainText('Copy was blocked');
+});

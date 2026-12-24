@@ -27,6 +27,7 @@ test('time zones east and west of UTC, and across a DST change', () => {
   assert.match(fmtLocal(winter, 'America/Los_Angeles'), /^2026-01-15 09:30 PST$/);
   assert.equal(fmtUTC(winter), '2026-01-15 17:30 UTC');
   assert.match(fmtBoth(winter, 'Asia/Kolkata'), /\(2026-01-15 17:30 UTC\)$/);
+  assert.equal(fmtBoth(winter, 'UTC'), '2026-01-15 17:30 UTC');
 });
 
 test('a clock across the spring-forward hour still counts real minutes', () => {

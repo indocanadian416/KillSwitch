@@ -191,6 +191,7 @@ html.js #fallback:not(.show) { display: none; }
 
 .foot { border-top: 1px solid var(--line); background: var(--panel); padding-block: 1.25rem; color: var(--muted); font-size: .95rem; }
 .print-only { display: none; }
+.copy-fallback { width: 100%; margin-top: .75rem; font: .875rem/1.4 var(--mono); color: var(--text); background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: .75rem; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }

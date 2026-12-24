@@ -15,7 +15,11 @@ export function fmtLocal(ms, timeZone) {
   return `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute} ${p.timeZoneName}`;
 }
 
-export function fmtBoth(ms, timeZone) { return `${fmtLocal(ms, timeZone)} (${fmtUTC(ms)})`; }
+export function fmtBoth(ms, timeZone) {
+  const local = fmtLocal(ms, timeZone);
+  const utc = fmtUTC(ms);
+  return local === utc ? utc : `${local} (${utc})`;
+}
 
 export function zoneName() {
   try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'local time'; } catch { return 'local time'; }
