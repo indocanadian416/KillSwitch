@@ -37,8 +37,9 @@ jobs:
             echo "No change to save."
             exit 0
           fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Commit as the repository owner so automated result updates do not add a bot contributor.
+          git config user.name "indocanadian416"
+          git config user.email "56800278+indocanadian416@users.noreply.github.com"
           git add data/source-status.json
           git commit -m "Update source check results"
           git push
