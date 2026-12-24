@@ -1,1 +1,1341 @@
-{ "checked": null, "sources": {} }
+{
+ "checked": "2026-12-24",
+ "sources": {
+  "1password-guide": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "1password-help": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "1password-learn": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "1password-status": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "ad-guide": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "ad-news": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "atlassian-guide": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "atlassian-help": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "atlassian-learn": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "atlassian-news": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "atlassian-status": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "aws-access-keys-update": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "aws-bulletins": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "aws-cloudtrail-history": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "aws-disable-temp-creds": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "aws-health": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "aws-iam-docs": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "aws-mfa-deactivate": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "aws-passwords": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "aws-revoke-role-sessions": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "aws-support": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "azure-guide": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "azure-help": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "azure-learn": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "azure-news": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "azure-status": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "bitbucket-guide": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "bitbucket-help": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "bitbucket-learn": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "bitbucket-news": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "bitbucket-status": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "box-guide": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "box-help": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "box-learn": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "box-status": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "cloudflare-guide": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "cloudflare-help": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "cloudflare-learn": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "cloudflare-status": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "crowdstrike-guide": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "crowdstrike-learn": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "cyberark-guide": {
+   "date": "2026-12-24",
+   "http": 404,
+   "readFrom": "page",
+   "result": "broken",
+   "streak": 1
+  },
+  "cyberark-learn": {
+   "date": "2026-12-24",
+   "http": 404,
+   "readFrom": "page",
+   "result": "broken",
+   "streak": 1
+  },
+  "databricks-guide": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "databricks-learn": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "databricks-status": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "datadog-guide": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "datadog-help": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "datadog-learn": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "datadog-status": {
+   "date": null,
+   "lastAttempt": "2026-12-24",
+   "lastAttemptResult": "not-checked",
+   "result": "not-checked"
+  },
+  "dockerhub-guide": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "dockerhub-help": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "dockerhub-learn": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "dockerhub-news": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "dockerhub-status": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "dropbox-guide": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "dropbox-learn": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "dropbox-status": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "gcp-guide": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "gcp-help": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "gcp-learn": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "gcp-news": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "gcp-status": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "gh-deploy-keys": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "raw",
+   "result": "ok",
+   "streak": 1
+  },
+  "gh-docs": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "gh-oauth-apps": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "raw",
+   "result": "ok",
+   "streak": 1
+  },
+  "gh-org-audit-log": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "raw",
+   "result": "ok",
+   "streak": 1
+  },
+  "gh-org-pats": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "raw",
+   "result": "ok",
+   "streak": 1
+  },
+  "gh-pats": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "raw",
+   "result": "ok",
+   "streak": 1
+  },
+  "gh-preventing": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "raw",
+   "result": "ok",
+   "streak": 1
+  },
+  "gh-revoking-credentials": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "raw",
+   "result": "ok",
+   "streak": 1
+  },
+  "gh-security-log": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "raw",
+   "result": "ok",
+   "streak": 1
+  },
+  "gh-sessions": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "raw",
+   "result": "ok",
+   "streak": 1
+  },
+  "gh-ssh-keys": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "raw",
+   "result": "ok",
+   "streak": 1
+  },
+  "gh-status": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "gh-support": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "gh-token-expiration": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "raw",
+   "result": "ok",
+   "streak": 1
+  },
+  "gitlab-guide": {
+   "date": null,
+   "lastAttempt": "2026-12-24",
+   "lastAttemptResult": "not-checked",
+   "result": "not-checked"
+  },
+  "gitlab-help": {
+   "date": null,
+   "lastAttempt": "2026-12-24",
+   "lastAttemptResult": "not-checked",
+   "result": "not-checked"
+  },
+  "gitlab-learn": {
+   "date": null,
+   "lastAttempt": "2026-12-24",
+   "lastAttemptResult": "not-checked",
+   "result": "not-checked"
+  },
+  "gitlab-status": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "gw-contact": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "gw-identify-secure": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "gw-oauth-revocation": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "gw-reset-password": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "gw-schools-checklist": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "gw-status": {
+   "date": null,
+   "lastAttempt": "2026-12-24",
+   "lastAttemptResult": "not-checked",
+   "result": "not-checked"
+  },
+  "gw-user-log-events": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "gw-user-security": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "hubspot-guide": {
+   "date": null,
+   "lastAttempt": "2026-12-24",
+   "lastAttemptResult": "not-checked",
+   "result": "not-checked"
+  },
+  "hubspot-help": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "hubspot-learn": {
+   "date": null,
+   "lastAttempt": "2026-12-24",
+   "lastAttemptResult": "not-checked",
+   "result": "not-checked"
+  },
+  "hubspot-status": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "intune-guide": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "intune-learn": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "intune-news": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "intune-status": {
+   "date": null,
+   "lastAttempt": "2026-12-24",
+   "lastAttemptResult": "not-checked",
+   "result": "not-checked"
+  },
+  "jamf-help": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "jamf-learn": {
+   "date": null,
+   "lastAttempt": "2026-12-24",
+   "lastAttemptResult": "not-checked",
+   "result": "not-checked"
+  },
+  "jamf-status": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "jfrog-guide": {
+   "date": null,
+   "lastAttempt": "2026-12-24",
+   "lastAttemptResult": "not-checked",
+   "result": "not-checked"
+  },
+  "jfrog-help": {
+   "date": null,
+   "lastAttempt": "2026-12-24",
+   "lastAttemptResult": "not-checked",
+   "result": "not-checked"
+  },
+  "jfrog-learn": {
+   "date": null,
+   "lastAttempt": "2026-12-24",
+   "lastAttemptResult": "not-checked",
+   "result": "not-checked"
+  },
+  "jfrog-status": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "jumpcloud-guide": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "jumpcloud-help": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "jumpcloud-status": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "keeper-guide": {
+   "date": null,
+   "lastAttempt": "2026-12-24",
+   "lastAttemptResult": "not-checked",
+   "result": "not-checked"
+  },
+  "keeper-help": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "keeper-learn": {
+   "date": null,
+   "lastAttempt": "2026-12-24",
+   "lastAttemptResult": "not-checked",
+   "result": "not-checked"
+  },
+  "keeper-status": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "ms-access-tokens": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "raw",
+   "result": "ok",
+   "streak": 1
+  },
+  "ms-app-consent-playbook": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "ms-app-permissions": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "raw",
+   "result": "ok",
+   "streak": 1
+  },
+  "ms-cae": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "raw",
+   "result": "ok",
+   "streak": 1
+  },
+  "ms-compromised-mailbox": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "ms-entra-audit-logs": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "ms-entra-docs": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "ms-entra-signin-logs": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "ms-entra-support": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "ms-malicious-app-playbook": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "ms-mfa-methods": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "ms-msrc": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "ms-revoke-access": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "raw",
+   "result": "ok",
+   "streak": 1
+  },
+  "ms-sentinel-connectors": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "ms-status": {
+   "date": null,
+   "lastAttempt": "2026-12-24",
+   "lastAttemptResult": "not-checked",
+   "result": "not-checked"
+  },
+  "ms-table-auditlogs": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "ms-table-awscloudtrail": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "ms-table-noninteractive": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "ms-table-signinlogs": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "netlify-guide": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "netlify-help": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "netlify-learn": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "netlify-status": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "okta-advisories": {
+   "date": null,
+   "lastAttempt": "2026-12-24",
+   "lastAttemptResult": "not-checked",
+   "result": "not-checked"
+  },
+  "okta-api-tokens": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "okta-docs": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "okta-event-hooks": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "okta-idp": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "okta-reset-mfa": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "okta-revoke-sessions": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "okta-revoke-tokens": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "okta-status": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "okta-support": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "okta-suspend": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "okta-system-log": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "okta-token-lifetime": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "paloalto-guide": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "paloalto-help": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "paloalto-learn": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "paloalto-news": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "paloalto-status": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "ping-help": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "ping-learn": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "ping-status": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "salesforce-guide": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "salesforce-learn": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "salesforce-status": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "servicenow-guide": {
+   "date": null,
+   "lastAttempt": "2026-12-24",
+   "lastAttemptResult": "not-checked",
+   "result": "not-checked"
+  },
+  "servicenow-learn": {
+   "date": null,
+   "lastAttempt": "2026-12-24",
+   "lastAttemptResult": "not-checked",
+   "result": "not-checked"
+  },
+  "slack-guide": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "slack-help": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "slack-learn": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "slack-status": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "snowflake-guide": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "snowflake-help": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "snowflake-learn": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "snowflake-status": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "splunk-guide": {
+   "date": null,
+   "lastAttempt": "2026-12-24",
+   "lastAttemptResult": "not-checked",
+   "result": "not-checked"
+  },
+  "splunk-learn": {
+   "date": null,
+   "lastAttempt": "2026-12-24",
+   "lastAttemptResult": "not-checked",
+   "result": "not-checked"
+  },
+  "splunk-news": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "stripe-guide": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "stripe-learn": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "stripe-status": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "teams-guide": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "teams-learn": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "teams-news": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "teams-status": {
+   "date": null,
+   "lastAttempt": "2026-12-24",
+   "lastAttemptResult": "not-checked",
+   "result": "not-checked"
+  },
+  "vault-guide": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "vault-help": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "vault-learn": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "vault-status": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "vercel-guide": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "vercel-help": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "vercel-learn": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "vercel-status": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "workday-learn": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "zendesk-guide": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "zendesk-learn": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "zendesk-status": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "zoom-guide": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "zoom-news": {
+   "date": null,
+   "lastAttempt": "2026-12-24",
+   "lastAttemptResult": "not-checked",
+   "result": "not-checked"
+  },
+  "zoom-status": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  },
+  "zscaler-status": {
+   "date": "2026-12-24",
+   "http": 200,
+   "readFrom": "page",
+   "result": "ok",
+   "streak": 1
+  }
+ }
+}
