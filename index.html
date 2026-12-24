@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://raw.githubusercontent.com; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>KillSwitch: cut off a compromised account</title>
+<meta name="description" content="A free checklist for cutting off a compromised account: recommended steps, ways back in, token clocks and log proof for 42 platforms, with a link to every vendor source.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KillSwitch: cut off a compromised account">
+<meta property="og:description" content="Recommended steps, ways back in, token clocks and log proof for 42 platforms. Free, and nothing you enter leaves your browser.">
+<meta property="og:url" content="https://indocanadian416.github.io/KillSwitch/">
+<meta property="og:image" content="https://indocanadian416.github.io/KillSwitch/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KillSwitch logo: a breaker switch in the off position">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="module" src="assets/js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the checklist</a>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="./" aria-label="KillSwitch home">
+      <img src="assets/img/logo.svg" alt="" width="36" height="36">
+      <span>KillSwitch</span>
+    </a>
+    <p class="tag">Cut off a compromised account, and show your proof.</p>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section id="headline" class="headline" data-level="idle" aria-labelledby="headline-text">
+    <div id="headline-icon" class="headline-icon" aria-hidden="true"></div>
+    <div>
+      <h1 id="headline-text" aria-live="polite">Choose the accounts that were hit</h1>
+      <p id="headline-sub">Nothing is selected yet. Pick every platform the account could reach.</p>
+    </div>
+  </section>
+
+  <section class="panel intro" aria-labelledby="before-h">
+    <h2 id="before-h">Before you start</h2>
+    <ul>
+      <li>These are recommendations, not instructions from any vendor. Products change and every incident is different. Always follow the vendor's most recent guidance about your event first.</li>
+      <li>Bring in your security team, the vendor's support, and legal advice. Keep logs and evidence: export what you need before you delete or wipe anything.</li>
+      <li>Nothing you enter leaves this tab. KillSwitch does not save it anywhere: closing or reloading the tab clears it. Copy or print the handover note before you close the tab.</li>
+    </ul>
+  </section>
+
+  <section class="panel" aria-labelledby="who-h">
+    <h2 id="who-h">The account</h2>
+    <div class="grid2">
+      <div class="field">
+        <label for="account">Account name or email (optional)</label>
+        <input id="account" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="account-help account-err">
+        <p id="account-help" class="help">Used only to fill in the log searches and the handover note. Never enter a password.</p>
+        <p id="account-err" class="err" role="alert"></p>
+      </div>
+      <div class="field">
+        <label for="keyid">Key, token or app ID (optional)</label>
+        <input id="keyid" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="keyid-help keyid-err">
+        <p id="keyid-help" class="help">An identifier such as an AWS access key ID or an app ID, never the secret itself.</p>
+        <p id="keyid-err" class="err" role="alert"></p>
+      </div>
+    </div>
+    <p class="help">Times are shown in your time zone (<span id="zone">local time</span>) and in UTC.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="pick-h">
+    <h2 id="pick-h">Platforms</h2>
+    <p class="help">Turn on every platform the account could reach. Each one opens its own playbook below.</p>
+    <div id="featured" class="picks" role="group" aria-label="Main platforms"></div>
+    <div class="field more-field">
+      <label for="more">Add another platform</label>
+      <select id="more"><option value="">Choose a platform…</option></select>
+    </div>
+    <div id="added" class="chips" aria-label="Other platforms you added"></div>
+  </section>
+
+  <p id="empty" class="empty">No platform selected yet.</p>
+  <div id="playbooks"></div>
+
+  <section class="panel handover" aria-labelledby="handover-h">
+    <h2 id="handover-h">Handover note</h2>
+    <p>Copy and Print give the same full note: times in local time and UTC, every step, what may still be open and why, running clocks, proof details and every vendor page used.</p>
+    <div class="actions">
+      <button id="copy-note" type="button" class="btn">Copy handover note</button>
+      <button id="print-note-btn" type="button" class="btn btn-ghost">Print handover note</button>
+    </div>
+    <p id="status" class="help" role="status" aria-live="polite"></p>
+  </section>
+
+  <section id="fallback" class="panel nojs" aria-labelledby="nojs-h">
+    <h2 id="nojs-h">Printable checklist</h2>
+    <p>This list works without JavaScript. Tick the boxes on paper. It does not track clocks or proof: treat every item as open until you have checked your logs.</p>
+<!-- NOJS:START -->
+<section class="nojs-pf"><h3>Microsoft Entra and M365 <span class="muted">(Full playbook)</span></h3>
+<ol>
+<li><span class="box" aria-hidden="true"></span> <strong>Block sign-in for the account</strong>. Microsoft Entra admin center: Entra ID &gt; Users &gt; All users &gt; the user &gt; Account status &gt; Edit, then clear &quot;Account enabled&quot;. <em>Before you do this: This locks the person out of every app that signs in with Entra until you turn the account back on.</em> <a href="https://learn.microsoft.com/en-us/entra/identity/users/users-revoke-access">Microsoft: Revoke user access in an emergency in Microsoft Entra ID - Microsoft Entra ID | Microsoft Learn</a> (checked 2026-12-24)</li>
+<li><span class="box" aria-hidden="true"></span> <strong>Reset the password</strong>. Microsoft Entra admin center: the user &gt; Reset password. In a hybrid setup, Microsoft recommends also resetting the password twice in on-premises Active Directory. <a href="https://learn.microsoft.com/en-us/entra/identity/users/users-revoke-access">Microsoft: Revoke user access in an emergency in Microsoft Entra ID - Microsoft Entra ID | Microsoft Learn</a> (checked 2026-12-24)</li>
+<li><span class="box" aria-hidden="true"></span> <strong>Revoke sessions (refresh tokens)</strong>. Microsoft Entra admin center: the user &gt; Overview &gt; Revoke sessions. PowerShell: Revoke-MgUserSignInSession. <a href="https://learn.microsoft.com/en-us/entra/identity/users/users-revoke-access">Microsoft: Revoke user access in an emergency in Microsoft Entra ID - Microsoft Entra ID | Microsoft Learn</a> (checked 2026-12-24)</li>
+<li><span class="box" aria-hidden="true"></span> <strong>Require MFA to be registered again</strong>. Microsoft Entra admin center: the user &gt; Authentication methods &gt; Require re-register MFA. Remove any method you do not recognise. <em>Before you do this: According to Microsoft, this removes the person's phone numbers, Authenticator apps and software OATH tokens, and turns off hardware OATH tokens.</em> <a href="https://learn.microsoft.com/en-us/entra/identity/authentication/howto-mfa-userdevicesettings">Microsoft: Manage authentication methods for Microsoft Entra multifactor authentication - Microsoft Entra ID | Microsoft Learn</a> (checked 2026-12-24)</li>
+<li><span class="box" aria-hidden="true"></span> <strong>Disable the user's registered devices</strong>. PowerShell: Get-MgUserRegisteredDevice, then Update-MgDevice -AccountEnabled:$false for each device. <em>Before you do this: Disabled devices can no longer be used to sign in to Entra.</em> <a href="https://learn.microsoft.com/en-us/entra/identity/users/users-revoke-access">Microsoft: Revoke user access in an emergency in Microsoft Entra ID - Microsoft Entra ID | Microsoft Learn</a> (checked 2026-12-24)</li>
+<li><span class="box" aria-hidden="true"></span> <strong>End sessions inside each connected app</strong>. In the admin console of every app that the account uses through Entra single sign-on. <a href="https://learn.microsoft.com/en-us/entra/identity/users/users-revoke-access">Microsoft: Revoke user access in an emergency in Microsoft Entra ID - Microsoft Entra ID | Microsoft Learn</a> (checked 2026-12-24)</li>
+<li><span class="box" aria-hidden="true"></span> <strong>Remove mailbox forwarding and suspicious inbox rules</strong>. Exchange Online PowerShell: Get-Mailbox (Forwarding* properties) and Get-InboxRule -IncludeHidden. <a href="https://learn.microsoft.com/en-us/defender-office-365/responding-to-a-compromised-email-account">Microsoft: Respond to a compromised email account in Microsoft 365 - Microsoft Defender for Office 365 | Microsoft Learn</a> (checked 2026-12-24)</li>
+<li><span class="box" aria-hidden="true"></span> <strong>Remove admin roles that should not be there</strong>. Microsoft Entra admin center and Azure: role assignments for the user. <a href="https://learn.microsoft.com/en-us/defender-office-365/responding-to-a-compromised-email-account">Microsoft: Respond to a compromised email account in Microsoft 365 - Microsoft Defender for Office 365 | Microsoft Learn</a> (checked 2026-12-24)</li>
+<li><span class="box" aria-hidden="true"></span> <strong>Revoke permissions granted to suspicious apps</strong>. Microsoft Entra admin center: Enterprise apps &gt; the app &gt; Permissions. Microsoft says permissions on the User consent tab need Microsoft Graph or PowerShell. <a href="https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/manage-application-permissions">Microsoft: Review permissions granted to enterprise applications - Microsoft Entra ID | Microsoft Learn</a> (checked 2026-12-24)</li>
+<li><span class="box" aria-hidden="true"></span> <strong>Disable a malicious app (do not just delete it)</strong>. Microsoft Entra admin center: Enterprise apps &gt; the app &gt; Properties, then turn off sign-in for users. <em>Before you do this: Everyone who uses that app loses access to it.</em> <a href="https://learn.microsoft.com/en-us/security/zero-trust/security-operations-playbook-app-consent">Microsoft: App consent grant investigation | Microsoft Learn</a> (checked 2026-12-24)</li>
+<li><span class="box" aria-hidden="true"></span> <strong>Remove unexpected secrets and certificates on apps and service principals</strong>. Audit logs: Application Management &gt; &quot;Update application - Certificates and secrets management&quot;, then the app registration and service principal. <em>Before you do this: Removing a secret or certificate breaks anything that still uses it. Keep a record of what you remove for the investigation.</em> <a href="https://learn.microsoft.com/en-us/security/zero-trust/security-operations-playbook-compromised-malicious-app">Microsoft: Compromised and malicious applications investigation | Microsoft Learn</a> (checked 2026-12-24)</li>
+</ol>
+<ul><li><a href="https://learn.microsoft.com/en-us/entra/identity/users/users-revoke-access">Revoke user access in an emergency in Microsoft Entra ID - Microsoft Entra ID | Microsoft Learn</a> (checked 2026-12-24)</li><li><a href="https://msrc.microsoft.com/update-guide">Security Update Guide - Microsoft Security Response Center</a> (checked 2026-12-24)</li><li><a href="https://status.cloud.microsoft/">Microsoft service health status</a> (checked 2026-12-24)</li><li><a href="https://learn.microsoft.com/en-us/entra/fundamentals/how-to-get-support">Find help and get support for Microsoft Entra - Microsoft Entra | Microsoft Learn</a> (checked 2026-12-24)</li><li><a href="https://learn.microsoft.com/en-us/entra/">Microsoft Entra documentation | Microsoft Learn</a> (checked 2026-12-24)</li></ul>
+</section>
+<section class="nojs-pf"><h3>Okta <span class="muted">(Partial playbook)</span></h3>
+<ol>
+<li><span class="box" aria-hidden="true"></span> <strong>Reset the password and sign the user out everywhere</strong>. Okta Admin Console: Directory &gt; People &gt; the user &gt; reset password, and choose to revoke all sessions. <a href="https://help.okta.com/en-us/content/topics/security/slo/session-revoke.htm">Okta: Revoke all user sessions</a> (checked 2026-12-24)</li>
+<li><span class="box" aria-hidden="true"></span> <strong>Clear sessions and revoke tokens</strong>. Okta Admin Console: Directory &gt; People &gt; the user &gt; More Actions &gt; Clear User Sessions &gt; Clear Sessions &amp; Revoke Tokens. <a href="https://help.okta.com/en-us/content/topics/security/slo/session-revoke.htm">Okta: Revoke all user sessions</a> (checked 2026-12-24)</li>
+<li><span class="box" aria-hidden="true"></span> <strong>Reset the user's MFA factors</strong>. Okta Admin Console: Directory &gt; People &gt; the user &gt; More Actions &gt; Reset Multifactor. <em>Before you do this: Okta says this cannot be undone. The person must enroll their factors again.</em> <a href="https://help.okta.com/en-us/content/topics/security/mfa/mfa-reset-users.htm">Okta: Reset multifactor authentication for users</a> (checked 2026-12-24)</li>
+<li><span class="box" aria-hidden="true"></span> <strong>Revoke API tokens the account created</strong>. Okta Admin Console: Security &gt; API &gt; Tokens. <em>Before you do this: Integrations that use these tokens stop working. Okta API tokens act with the creator's permissions.</em> <a href="https://help.okta.com/en-us/content/topics/security/api.htm">Okta: Manage Okta API tokens</a> (checked 2026-12-24)</li>
+<li><span class="box" aria-hidden="true"></span> <strong>Review event hooks for endpoints you do not recognise</strong>. Okta Admin Console: event hooks list. Remove hooks that send events to an unknown service. <a href="https://developer.okta.com/docs/concepts/event-hooks/">Okta: Event hooks concepts | Okta Developer</a> (checked 2026-12-24)</li>
+<li><span class="box" aria-hidden="true"></span> <strong>Review identity providers for ones you did not add</strong>. Okta Admin Console: the Identity Providers page. <a href="https://help.okta.com/en-us/content/topics/security/identity_providers.htm">Okta: Identity Providers</a> (checked 2026-12-24)</li>
+</ol>
+<ul><li><a href="https://help.okta.com/en-us/content/topics/security/slo/session-revoke.htm">Revoke all user sessions</a> (checked 2026-12-24)</li><li><a href="https://trust.okta.com/security-advisories/">Okta security advisories</a> (checked 2026-12-24)</li><li><a href="https://status.okta.com/">Okta Status | System Status</a> (checked 2026-12-24)</li><li><a href="https://support.okta.com/help/s/">Okta Support Center</a> (checked 2026-12-24)</li><li><a href="https://help.okta.com/en-us/content/index.htm">Okta Documentation</a> (checked 2026-12-24)</li></ul>
+</section>
+<section class="nojs-pf"><h3>GitHub <span class="muted">(Full playbook)</span></h3>
+<ol>
+<li><span class="box" aria-hidden="true"></span> <strong>Change the password</strong>. GitHub: Settings &gt; Password and authentication. <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/preventing-unauthorized-access">GitHub: Preventing unauthorized access - GitHub Docs</a> (checked 2026-12-24)</li>
+<li><span class="box" aria-hidden="true"></span> <strong>Revoke web and GitHub Mobile sessions you do not recognise</strong>. GitHub: Settings &gt; Sessions &gt; Revoke session. <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/viewing-and-managing-your-sessions">GitHub: Viewing and managing your sessions - GitHub Docs</a> (checked 2026-12-24)</li>
+<li><span class="box" aria-hidden="true"></span> <strong>Check every email address on the account</strong>. GitHub: Settings &gt; Emails. Remove addresses you do not recognise. <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/preventing-unauthorized-access">GitHub: Preventing unauthorized access - GitHub Docs</a> (checked 2026-12-24)</li>
+<li><span class="box" aria-hidden="true"></span> <strong>Remove SSH keys you do not recognise</strong>. GitHub: Settings &gt; SSH and GPG keys. <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/reviewing-your-ssh-keys">GitHub: Reviewing your SSH keys - GitHub Docs</a> (checked 2026-12-24)</li>
+<li><span class="box" aria-hidden="true"></span> <strong>Delete personal access tokens</strong>. GitHub: Settings &gt; Developer settings &gt; Personal access tokens &gt; Delete. <em>Before you do this: Scripts and pipelines that use these tokens stop working. GitHub says deleting a token used to create a deploy key also deletes that key.</em> <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens">GitHub: Managing your personal access tokens - GitHub Docs</a> (checked 2026-12-24)</li>
+<li><span class="box" aria-hidden="true"></span> <strong>Revoke OAuth app and GitHub App authorisations you do not recognise</strong>. GitHub: Settings &gt; Applications &gt; Authorized OAuth Apps and Authorized GitHub Apps. <a href="https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/reviewing-your-authorized-oauth-apps">GitHub: Reviewing your authorized OAuth apps - GitHub Docs</a> (checked 2026-12-24)</li>
+<li><span class="box" aria-hidden="true"></span> <strong>Remove deploy keys you did not create</strong>. Each repository: Settings &gt; Deploy keys. <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/reviewing-your-deploy-keys">GitHub: Reviewing your deploy keys - GitHub Docs</a> (checked 2026-12-24)</li>
+<li><span class="box" aria-hidden="true"></span> <strong>Review repository webhooks</strong>. Each repository: Settings &gt; Webhooks. <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/preventing-unauthorized-access">GitHub: Preventing unauthorized access - GitHub Docs</a> (checked 2026-12-24)</li>
+<li><span class="box" aria-hidden="true"></span> <strong>Review collaborators on each repository</strong>. Each repository: Settings &gt; Collaborators. <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/preventing-unauthorized-access">GitHub: Preventing unauthorized access - GitHub Docs</a> (checked 2026-12-24)</li>
+<li><span class="box" aria-hidden="true"></span> <strong>Organisation owners: revoke the user's tokens that can reach the organisation</strong>. Organisation settings &gt; Personal access tokens. <a href="https://docs.github.com/en/organizations/managing-programmatic-access-to-your-organization/reviewing-and-revoking-personal-access-tokens-in-your-organization">GitHub: Reviewing and revoking personal access tokens in your organization - GitHub Docs</a> (checked 2026-12-24)</li>
+</ol>
+<ul><li><a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/preventing-unauthorized-access">Preventing unauthorized access - GitHub Docs</a> (checked 2026-12-24)</li><li><a href="https://www.githubstatus.com/">GitHub Status</a> (checked 2026-12-24)</li><li><a href="https://support.github.com/">GitHub Help: GitHub Documentation, AI Search &amp; Support</a> (checked 2026-12-24)</li><li><a href="https://docs.github.com/en">GitHub Docs</a> (checked 2026-12-24)</li></ul>
+</section>
+<section class="nojs-pf"><h3>AWS <span class="muted">(Full playbook)</span></h3>
+<ol>
+<li><span class="box" aria-hidden="true"></span> <strong>Deactivate the user's access keys</strong>. IAM console: Users &gt; the user &gt; Security credentials &gt; Access keys &gt; Deactivate. Delete them later, after the investigation. <em>Before you do this: Anything that uses these keys stops working. Keep the key IDs for the investigation.</em> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id-credentials-access-keys-update.html">AWS: Update access keys - AWS Identity and Access Management</a> (checked 2026-12-24)</li>
+<li><span class="box" aria-hidden="true"></span> <strong>Remove the user's permissions with a deny policy</strong>. IAM console: attach a policy to the user that denies all actions. <em>Before you do this: The user can no longer do anything in AWS.</em> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_control-access_disable-perms.html">AWS: Disabling permissions for temporary security credentials - AWS Identity and Access Management</a> (checked 2026-12-24)</li>
+<li><span class="box" aria-hidden="true"></span> <strong>Change or remove the console password</strong>. IAM console: Users &gt; the user &gt; Security credentials &gt; Console password. <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_passwords_admin-change-user.html">AWS: Manage passwords for IAM users - AWS Identity and Access Management</a> (checked 2026-12-24)</li>
+<li><span class="box" aria-hidden="true"></span> <strong>Deactivate MFA devices you do not recognise</strong>. IAM console: Users &gt; the user &gt; Security credentials &gt; MFA. <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_disable.html">AWS: Deactivate an MFA device - AWS Identity and Access Management</a> (checked 2026-12-24)</li>
+<li><span class="box" aria-hidden="true"></span> <strong>Revoke active sessions for roles the user could assume</strong>. IAM console: Roles &gt; the role &gt; Revoke sessions (adds the AWSRevokeOlderSessions policy). <em>Before you do this: AWS says this denies every current session of the role, not only the attacker's. People may lose unsaved work.</em> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_revoke-sessions.html">AWS: Revoke IAM role temporary security credentials - AWS Identity and Access Management</a> (checked 2026-12-24)</li>
+</ol>
+<ul><li><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_control-access_disable-perms.html">Disabling permissions for temporary security credentials - AWS Identity and Access Management</a> (checked 2026-12-24)</li><li><a href="https://aws.amazon.com/security/security-bulletins/">Security Bulletins - Amazon Web Services</a> (checked 2026-12-24)</li><li><a href="https://health.aws.amazon.com/health/status">AWS Health Dashboard</a> (checked 2026-12-24)</li><li><a href="https://docs.aws.amazon.com/awssupport/latest/user/getting-started.html">Getting started with AWS Support - AWS Support</a> (checked 2026-12-24)</li><li><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html">Manage access keys for IAM users - AWS Identity and Access Management</a> (checked 2026-12-24)</li></ul>
+</section>
+<section class="nojs-pf"><h3>Google Workspace <span class="muted">(Full playbook)</span></h3>
+<ol>
+<li><span class="box" aria-hidden="true"></span> <strong>If you use single sign-on: end the session at your identity provider</strong>. In your identity provider, for example Okta or Microsoft Entra. <a href="https://knowledge.workspace.google.com/admin/security/manage-a-users-security-settings">Google: Manage a user's security settings  |  Security &amp; data protection  |  Google Workspace Help</a> (checked 2026-12-24)</li>
+<li><span class="box" aria-hidden="true"></span> <strong>Suspend the account while you investigate</strong>. Google Admin console: Directory &gt; Users &gt; the user &gt; Suspend. <em>Before you do this: The person cannot use Google Workspace while suspended.</em> <a href="https://knowledge.workspace.google.com/admin/support/troubleshooting/identify-and-secure-compromised-accounts">Google: Identify and secure compromised accounts  |  Support &amp; troubleshooting  |  Google Workspace Help</a> (checked 2026-12-24)</li>
+<li><span class="box" aria-hidden="true"></span> <strong>Reset the password</strong>. Google Admin console: Directory &gt; Users &gt; the user &gt; Reset password. <a href="https://knowledge.workspace.google.com/admin/users/reset-a-users-password">Google: Reset a user's password  |  User management  |  Google Workspace Help</a> (checked 2026-12-24)</li>
+<li><span class="box" aria-hidden="true"></span> <strong>Reset sign-in cookies</strong>. Google Admin console: the user &gt; Security &gt; Sign-in cookies &gt; Reset. <a href="https://knowledge.workspace.google.com/admin/security/manage-a-users-security-settings">Google: Manage a user's security settings  |  Security &amp; data protection  |  Google Workspace Help</a> (checked 2026-12-24)</li>
+<li><span class="box" aria-hidden="true"></span> <strong>Revoke OAuth tokens for connected apps</strong>. Google Admin console: the user &gt; Security &gt; Connected applications &gt; Revoke. <a href="https://knowledge.workspace.google.com/admin/support/troubleshooting/identify-and-secure-compromised-accounts">Google: Identify and secure compromised accounts  |  Support &amp; troubleshooting  |  Google Workspace Help</a> (checked 2026-12-24)</li>
+<li><span class="box" aria-hidden="true"></span> <strong>Remove app passwords</strong>. Google Admin console: the user &gt; Security &gt; App passwords &gt; Revoke. <a href="https://knowledge.workspace.google.com/admin/security/manage-a-users-security-settings">Google: Manage a user's security settings  |  Security &amp; data protection  |  Google Workspace Help</a> (checked 2026-12-24)</li>
+<li><span class="box" aria-hidden="true"></span> <strong>Remove recovery phone numbers, recovery emails and 2-Step Verification methods you do not recognise</strong>. Google Admin console: the user &gt; Security, and the user's recovery information. <a href="https://knowledge.workspace.google.com/admin/security/security-checklist-for-schools-and-education-institutions">Google: Security checklist for schools and education institutions  |  Security &amp; data protection  |  Google Workspace Help</a> (checked 2026-12-24)</li>
+<li><span class="box" aria-hidden="true"></span> <strong>Remove Gmail delegates, filters, forwarding addresses and Send-As aliases you do not recognise</strong>. Gmail settings for the user, or the Gmail API. <a href="https://knowledge.workspace.google.com/admin/security/security-checklist-for-schools-and-education-institutions">Google: Security checklist for schools and education institutions  |  Security &amp; data protection  |  Google Workspace Help</a> (checked 2026-12-24)</li>
+<li><span class="box" aria-hidden="true"></span> <strong>Review Apps Script projects and their access</strong>. The user's Apps Script projects and Connected applications. <a href="https://knowledge.workspace.google.com/admin/apps/automatic-oauth-20-token-revocation-upon-password-change">Google: Automatic OAuth 2.0 token revocation upon password change  |  Apps &amp; integrations  |  Google Workspace Help</a> (checked 2026-12-24)</li>
+</ol>
+<ul><li><a href="https://knowledge.workspace.google.com/admin/support/troubleshooting/identify-and-secure-compromised-accounts">Identify and secure compromised accounts  |  Support &amp; troubleshooting  |  Google Workspace Help</a> (checked 2026-12-24)</li><li><a href="https://www.google.com/appsstatus/dashboard/">Google Workspace Status Dashboard</a> (checked 2026-12-24)</li><li><a href="https://knowledge.workspace.google.com/admin/support/contact-google-workspace-support">Contact Google Workspace support  |  Support &amp; troubleshooting  |  Google Workspace Help</a> (checked 2026-12-24)</li></ul>
+</section>
+<section class="nojs-pf"><h3>Cloudflare <span class="muted">(Vendor links only)</span></h3>
+<p>No checked steps yet. Count this platform as Unknown and follow the vendor's own guidance.</p>
+<ul><li><a href="https://developers.cloudflare.com/fundamentals/account/account-security/secure-a-compromised-account/">Secure compromised account · Cloudflare Fundamentals docs</a> (checked 2026-12-24)</li><li><a href="https://www.cloudflarestatus.com/">Cloudflare Status</a> (checked 2026-12-24)</li><li><a href="https://developers.cloudflare.com/support/contacting-cloudflare-support/">Contacting Cloudflare Support · Cloudflare Support docs</a> (checked 2026-12-24)</li><li><a href="https://developers.cloudflare.com/">Cloudflare Developer Docs | Cloudflare Docs</a> (checked 2026-12-24)</li></ul>
+</section>
+<section class="nojs-pf"><h3>Google Cloud <span class="muted">(Vendor links only)</span></h3>
+<p>No checked steps yet. Count this platform as Unknown and follow the vendor's own guidance.</p>
+<ul><li><a href="https://docs.cloud.google.com/docs/security/compromised-credentials">Respond to compromised Google Cloud credentials  |  Security  |  Google Cloud Documentation</a> (checked 2026-12-24)</li><li><a href="https://docs.cloud.google.com/support/bulletins">Security bulletins  |  Cloud Customer Care  |  Google Cloud Documentation</a> (checked 2026-12-24)</li><li><a href="https://status.cloud.google.com/">Google Cloud Service Health</a> (checked 2026-12-24)</li><li><a href="https://cloud.google.com/support">Customer Care | Google Cloud</a> (checked 2026-12-24)</li><li><a href="https://docs.cloud.google.com/docs">Google Cloud Documentation</a> (checked 2026-12-24)</li></ul>
+</section>
+<section class="nojs-pf"><h3>Microsoft Azure <span class="muted">(Vendor links only)</span></h3>
+<p>No checked steps yet. Count this platform as Unknown and follow the vendor's own guidance.</p>
+<ul><li><a href="https://learn.microsoft.com/en-us/security/saf/scenarios/minimize-damage/ai-enabled-attacks-contain-recover">Contain and recover from an active AI-enabled intrusion in Microsoft cloud | Microsoft Learn</a> (checked 2026-12-24)</li><li><a href="https://msrc.microsoft.com/update-guide">Security Update Guide - Microsoft Security Response Center</a> (checked 2026-12-24)</li><li><a href="https://azure.status.microsoft/en-us/status">Azure status</a> (checked 2026-12-24)</li><li><a href="https://learn.microsoft.com/en-us/azure/azure-portal/supportability/how-to-create-azure-support-request">How to create an Azure support request - Azure portal | Microsoft Learn</a> (checked 2026-12-24)</li><li><a href="https://learn.microsoft.com/en-us/azure/">Azure documentation | Microsoft Learn</a> (checked 2026-12-24)</li></ul>
+</section>
+<section class="nojs-pf"><h3>Netlify <span class="muted">(Vendor links only)</span></h3>
+<p>No checked steps yet. Count this platform as Unknown and follow the vendor's own guidance.</p>
+<ul><li><a href="https://docs.netlify.com/api-and-cli-guides/cli-guides/get-started-with-cli/">Get started with Netlify CLI | Netlify Docs</a> (checked 2026-12-24)</li><li><a href="https://www.netlifystatus.com/">Netlify Status</a> (checked 2026-12-24)</li><li><a href="https://www.netlify.com/support/">Netlify Support</a> (checked 2026-12-24)</li><li><a href="https://docs.netlify.com/">Netlify Documentation | Netlify Docs</a> (checked 2026-12-24)</li></ul>
+</section>
+<section class="nojs-pf"><h3>Vercel <span class="muted">(Vendor links only)</span></h3>
+<p>No checked steps yet. Count this platform as Unknown and follow the vendor's own guidance.</p>
+<ul><li><a href="https://vercel.com/docs/security/security-dashboard">Security Dashboard | Vercel Documentation</a> (checked 2026-12-24)</li><li><a href="https://www.vercel-status.com/">Vercel Status</a> (checked 2026-12-24)</li><li><a href="https://vercel.com/help">Help</a> (checked 2026-12-24)</li><li><a href="https://vercel.com/docs">Vercel Documentation | Vercel Documentation</a> (checked 2026-12-24)</li></ul>
+</section>
+<section class="nojs-pf"><h3>Bitbucket <span class="muted">(Vendor links only)</span></h3>
+<p>No checked steps yet. Count this platform as Unknown and follow the vendor's own guidance.</p>
+<ul><li><a href="https://support.atlassian.com/bitbucket-cloud/docs/revoke-an-api-token/">Revoke an API token | Bitbucket Cloud | Atlassian Support</a> (checked 2026-12-24)</li><li><a href="https://www.atlassian.com/trust/security/advisories">Security Advisories &amp; Bulletins | Atlassian</a> (checked 2026-12-24)</li><li><a href="https://bitbucket.status.atlassian.com/">Atlassian Bitbucket Status</a> (checked 2026-12-24)</li><li><a href="https://support.atlassian.com/contact/">Atlassian Support</a> (checked 2026-12-24)</li><li><a href="https://support.atlassian.com/bitbucket-cloud/">Bitbucket Cloud support | Bitbucket Cloud | Atlassian Support</a> (checked 2026-12-24)</li></ul>
+</section>
+<section class="nojs-pf"><h3>Docker Hub <span class="muted">(Vendor links only)</span></h3>
+<p>No checked steps yet. Count this platform as Unknown and follow the vendor's own guidance.</p>
+<ul><li><a href="https://docs.docker.com/security/access-tokens/personal-access-tokens/">Create and manage personal access tokens | Docker Docs</a> (checked 2026-12-24)</li><li><a href="https://docs.docker.com/security/security-announcements/">Docker security announcements | Docker Docs</a> (checked 2026-12-24)</li><li><a href="https://www.dockerstatus.com/">Docker Status</a> (checked 2026-12-24)</li><li><a href="https://www.docker.com/support/">Support | Docker</a> (checked 2026-12-24)</li><li><a href="https://docs.docker.com/">Docker Docs</a> (checked 2026-12-24)</li></ul>
+</section>
+<section class="nojs-pf"><h3>GitLab <span class="muted">(Vendor links only)</span></h3>
+<p>No checked steps yet. Count this platform as Unknown and follow the vendor's own guidance.</p>
+<ul><li><a href="https://docs.gitlab.com/security/responding_to_security_incidents/">Security incident response | GitLab Docs</a> (checked 2026-12-24)</li><li><a href="https://status.gitlab.com/">GitLab System Status</a> (checked 2026-12-24)</li><li><a href="https://about.gitlab.com/support/">GitLab Support – GitLab, Inc.</a> (checked 2026-12-24)</li><li><a href="https://docs.gitlab.com/">GitLab Docs</a> (checked 2026-12-24)</li></ul>
+</section>
+<section class="nojs-pf"><h3>JFrog Artifactory <span class="muted">(Vendor links only)</span></h3>
+<p>No checked steps yet. Count this platform as Unknown and follow the vendor's own guidance.</p>
+<ul><li><a href="https://docs.jfrog.com/installation/docs/manage-keys">Manage Keys</a> (checked 2026-12-24)</li><li><a href="https://status.jfrog.io/">JFrog Cloud Status</a> (checked 2026-12-24)</li><li><a href="https://jfrog.com/support/">JFrog - Get Support</a> (checked 2026-12-24)</li><li><a href="https://docs.jfrog.com/">Welcome to JFrog Docs</a> (checked 2026-12-24)</li></ul>
+</section>
+<section class="nojs-pf"><h3>Active Directory (on-premises) <span class="muted">(Vendor links only)</span></h3>
+<p>No checked steps yet. Count this platform as Unknown and follow the vendor's own guidance.</p>
+<ul><li><a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/forest-recovery-guide/ad-forest-recovery-reset-the-krbtgt-password">AD Forest Recovery - Reset the krbtgt password | Microsoft Learn</a> (checked 2026-12-24)</li><li><a href="https://msrc.microsoft.com/update-guide">Security Update Guide - Microsoft Security Response Center</a> (checked 2026-12-24)</li></ul>
+</section>
+<section class="nojs-pf"><h3>JumpCloud <span class="muted">(Vendor links only)</span></h3>
+<p>No checked steps yet. Count this platform as Unknown and follow the vendor's own guidance.</p>
+<ul><li><a href="https://jumpcloud.com/support/directory-insights-api">Directory Insights API | JumpCloud Documentation</a> (checked 2026-12-24)</li><li><a href="https://status.jumpcloud.com/">JumpCloud Status</a> (checked 2026-12-24)</li><li><a href="https://jumpcloud.com/support">Help Center | JumpCloud Documentation</a> (checked 2026-12-24)</li></ul>
+</section>
+<section class="nojs-pf"><h3>Ping Identity <span class="muted">(Vendor links only)</span></h3>
+<p>No checked steps yet. Count this platform as Unknown and follow the vendor's own guidance.</p>
+<ul><li><a href="https://status.pingidentity.com/">Ping Identity Status</a> (checked 2026-12-24)</li><li><a href="https://support.pingidentity.com/">Ping Identity Support</a> (checked 2026-12-24)</li><li><a href="https://docs.pingidentity.com/">Build with Ping Identity</a> (checked 2026-12-24)</li></ul>
+</section>
+<section class="nojs-pf"><h3>1Password <span class="muted">(Vendor links only)</span></h3>
+<p>No checked steps yet. Count this platform as Unknown and follow the vendor's own guidance.</p>
+<ul><li><a href="https://www.1password.dev/service-accounts/manage-service-accounts">Manage service accounts - 1Password Developer</a> (checked 2026-12-24)</li><li><a href="https://status.1password.com/">1Password Status</a> (checked 2026-12-24)</li><li><a href="https://support.1password.com/contact/">Help &amp; Customer Support | 1Password</a> (checked 2026-12-24)</li><li><a href="https://support.1password.com/">1Password Support</a> (checked 2026-12-24)</li></ul>
+</section>
+<section class="nojs-pf"><h3>CyberArk <span class="muted">(Vendor links only)</span></h3>
+<p>No checked steps yet. Count this platform as Unknown and follow the vendor's own guidance.</p>
+<ul><li><a href="https://docs.cyberark.com/secrets-manager-sh/latest/en/content/operations/services/default_authn.htm">Secrets Manager Default Authenticator</a> (checked 2026-12-24)</li><li><a href="https://docs.cyberark.com/">Docs Home</a> (checked 2026-12-24)</li></ul>
+</section>
+<section class="nojs-pf"><h3>HashiCorp Vault <span class="muted">(Vendor links only)</span></h3>
+<p>No checked steps yet. Count this platform as Unknown and follow the vendor's own guidance.</p>
+<ul><li><a href="https://developer.hashicorp.com/vault/docs/concepts/production-hardening">Production hardening | Vault | HashiCorp Developer</a> (checked 2026-12-24)</li><li><a href="https://status.hashicorp.com/">HashiCorp Services Status</a> (checked 2026-12-24)</li><li><a href="https://support.hashicorp.com/">IBM Support (HashiCorp support)</a> (checked 2026-12-24)</li><li><a href="https://developer.hashicorp.com/vault/docs">Vault product documentation | Vault | HashiCorp Developer</a> (checked 2026-12-24)</li></ul>
+</section>
+<section class="nojs-pf"><h3>Keeper <span class="muted">(Vendor links only)</span></h3>
+<p>No checked steps yet. Count this platform as Unknown and follow the vendor's own guidance.</p>
+<ul><li><a href="https://docs.keeper.io/keeperpam/commander-cli/command-reference/device-management-commands">Device Management Commands | KeeperPAM and Secrets Manager | Keeper Documentation Portal</a> (checked 2026-12-24)</li><li><a href="https://statuspage.keeper.io/">Keeper Status Page Status</a> (checked 2026-12-24)</li><li><a href="https://www.keepersecurity.com/support.html">Contact Keeper Support | User Guides | Technical Support | Keeper Security</a> (checked 2026-12-24)</li><li><a href="https://docs.keeper.io/">Keeper Documentation | Keeper Documentation Portal</a> (checked 2026-12-24)</li></ul>
+</section>
+<section class="nojs-pf"><h3>Atlassian (Jira and Confluence) <span class="muted">(Vendor links only)</span></h3>
+<p>No checked steps yet. Count this platform as Unknown and follow the vendor's own guidance.</p>
+<ul><li><a href="https://support.atlassian.com/atlassian-account/docs/manage-api-tokens-for-your-atlassian-account/">Manage API tokens for your Atlassian account | Atlassian Support</a> (checked 2026-12-24)</li><li><a href="https://www.atlassian.com/trust/security/advisories">Security Advisories &amp; Bulletins | Atlassian</a> (checked 2026-12-24)</li><li><a href="https://status.atlassian.com/">Atlassian Status</a> (checked 2026-12-24)</li><li><a href="https://support.atlassian.com/contact/">Atlassian Support</a> (checked 2026-12-24)</li><li><a href="https://support.atlassian.com/">Atlassian Support</a> (checked 2026-12-24)</li></ul>
+</section>
+<section class="nojs-pf"><h3>Box <span class="muted">(Vendor links only)</span></h3>
+<p>No checked steps yet. Count this platform as Unknown and follow the vendor's own guidance.</p>
+<ul><li><a href="https://support.box.com/hc/en-us/articles/6024817730963-Box-is-adding-User-Session-Termination-to-our-Box-API">Box is adding User Session Termination to our Box API – Box Support</a> (checked 2026-12-24)</li><li><a href="https://status.box.com/">Box Status</a> (checked 2026-12-24)</li><li><a href="https://support.box.com/hc/en-us">Box Support</a> (checked 2026-12-24)</li><li><a href="https://developer.box.com/">Home - Box Dev Docs</a> (checked 2026-12-24)</li></ul>
+</section>
+<section class="nojs-pf"><h3>Dropbox <span class="muted">(Vendor links only)</span></h3>
+<p>No checked steps yet. Count this platform as Unknown and follow the vendor's own guidance.</p>
+<ul><li><a href="https://help.dropbox.com/security/suspend-member">How to suspend a Dropbox team member - Dropbox Help</a> (checked 2026-12-24)</li><li><a href="https://status.dropbox.com/">Dropbox Status</a> (checked 2026-12-24)</li><li><a href="https://help.dropbox.com/">Dropbox Help Center - How to use Dropbox - Dropbox Help</a> (checked 2026-12-24)</li></ul>
+</section>
+<section class="nojs-pf"><h3>Microsoft Teams <span class="muted">(Vendor links only)</span></h3>
+<p>No checked steps yet. Count this platform as Unknown and follow the vendor's own guidance.</p>
+<ul><li><a href="https://learn.microsoft.com/en-us/entra/identity/users/users-revoke-access">Revoke user access in an emergency in Microsoft Entra ID - Microsoft Entra ID | Microsoft Learn</a> (checked 2026-12-24)</li><li><a href="https://msrc.microsoft.com/update-guide">Security Update Guide - Microsoft Security Response Center</a> (checked 2026-12-24)</li><li><a href="https://status.cloud.microsoft/">Microsoft service health status</a> (checked 2026-12-24)</li><li><a href="https://learn.microsoft.com/en-us/microsoftteams/">Microsoft Teams admin documentation - Microsoft Teams | Microsoft Learn</a> (checked 2026-12-24)</li></ul>
+</section>
+<section class="nojs-pf"><h3>Slack <span class="muted">(Vendor links only)</span></h3>
+<p>No checked steps yet. Count this platform as Unknown and follow the vendor's own guidance.</p>
+<ul><li><a href="https://slack.com/help/articles/206924507-Reset-all-single-sign-on-sessions">Reset all single sign-on sessions | Slack</a> (checked 2026-12-24)</li><li><a href="https://slack-status.com/">Slack System Status</a> (checked 2026-12-24)</li><li><a href="https://slack.com/help/requests/new">Contact Us | Slack</a> (checked 2026-12-24)</li><li><a href="https://slack.com/help">Slack Help Center | Slack</a> (checked 2026-12-24)</li></ul>
+</section>
+<section class="nojs-pf"><h3>Zoom <span class="muted">(Vendor links only)</span></h3>
+<p>No checked steps yet. Count this platform as Unknown and follow the vendor's own guidance.</p>
+<ul><li><a href="https://support.zoom.com/hc/en/article?id=zm_kb&amp;sysparm_article=KB0077145">Managing signed-in devices and sessions</a> (checked 2026-12-24)</li><li><a href="https://www.zoom.com/en/trust/security-bulletin/">Zoom Security Bulletins | Zoom</a> (checked 2026-12-24)</li><li><a href="https://www.zoomstatus.com/">Zoom Status</a> (checked 2026-12-24)</li></ul>
+</section>
+<section class="nojs-pf"><h3>HubSpot <span class="muted">(Vendor links only)</span></h3>
+<p>No checked steps yet. Count this platform as Unknown and follow the vendor's own guidance.</p>
+<ul><li><a href="https://developers.hubspot.com/docs/apps/legacy-apps/private-apps/overview">Legacy private apps - HubSpot docs</a> (checked 2026-12-24)</li><li><a href="https://status.hubspot.com/">HubSpot Status</a> (checked 2026-12-24)</li><li><a href="https://help.hubspot.com/">Help Center</a> (checked 2026-12-24)</li><li><a href="https://developers.hubspot.com/docs">HubSpot Developer Documentation - HubSpot docs</a> (checked 2026-12-24)</li></ul>
+</section>
+<section class="nojs-pf"><h3>Salesforce <span class="muted">(Vendor links only)</span></h3>
+<p>No checked steps yet. Count this platform as Unknown and follow the vendor's own guidance.</p>
+<ul><li><a href="https://help.salesforce.com/s/articleView?id=xcloud.connected_app_manage_current_sessions.htm&amp;type=5">Manage Current OAuth Connected App Sessions | Salesforce Help</a> (checked 2026-12-24)</li><li><a href="https://status.salesforce.com/">Trust Status</a> (checked 2026-12-24)</li><li><a href="https://help.salesforce.com/s/">Salesforce Help</a> (checked 2026-12-24)</li></ul>
+</section>
+<section class="nojs-pf"><h3>ServiceNow <span class="muted">(Vendor links only)</span></h3>
+<p>No checked steps yet. Count this platform as Unknown and follow the vendor's own guidance.</p>
+<ul><li><a href="https://www.servicenow.com/docs/r/platform-administration/user-administration/c_ManageUserSessions.html">Managing user sessions • Brazil ServiceNow AI Platform Administration • Docs | ServiceNow</a> (checked 2026-12-24)</li><li><a href="https://www.servicenow.com/docs/">Docs | ServiceNow</a> (checked 2026-12-24)</li></ul>
+</section>
+<section class="nojs-pf"><h3>Stripe <span class="muted">(Vendor links only)</span></h3>
+<p>No checked steps yet. Count this platform as Unknown and follow the vendor's own guidance.</p>
+<ul><li><a href="https://support.stripe.com/questions/protecting-against-compromised-api-keys">Protecting against compromised API keys : Stripe: Help &amp; Support</a> (checked 2026-12-24)</li><li><a href="https://status.stripe.com/">Stripe system status</a> (checked 2026-12-24)</li><li><a href="https://docs.stripe.com/">Stripe DocumentationThe Stripe Docs logo</a> (checked 2026-12-24)</li></ul>
+</section>
+<section class="nojs-pf"><h3>Workday <span class="muted">(Vendor links only)</span></h3>
+<p>No checked steps yet. Count this platform as Unknown and follow the vendor's own guidance.</p>
+<ul><li><a href="https://doc.workday.com/">Workday Documentation</a> (checked 2026-12-24)</li></ul>
+</section>
+<section class="nojs-pf"><h3>Zendesk <span class="muted">(Vendor links only)</span></h3>
+<p>No checked steps yet. Count this platform as Unknown and follow the vendor's own guidance.</p>
+<ul><li><a href="https://support.zendesk.com/hc/en-us/articles/4408889192858-Managing-API-token-access-to-the-Zendesk-API">Managing API token access to the Zendesk API – Zendesk help</a> (checked 2026-12-24)</li><li><a href="https://status.zendesk.com/">Zendesk Status</a> (checked 2026-12-24)</li><li><a href="https://support.zendesk.com/hc/en-us">Zendesk help</a> (checked 2026-12-24)</li></ul>
+</section>
+<section class="nojs-pf"><h3>Databricks <span class="muted">(Vendor links only)</span></h3>
+<p>No checked steps yet. Count this platform as Unknown and follow the vendor's own guidance.</p>
+<ul><li><a href="https://docs.databricks.com/aws/en/security/auth/compromised-credential-protection">Compromised credential protection | Databricks on AWS</a> (checked 2026-12-24)</li><li><a href="https://status.databricks.com/">AWS</a> (checked 2026-12-24)</li><li><a href="https://docs.databricks.com/">Databricks documentation | Databricks on AWS</a> (checked 2026-12-24)</li></ul>
+</section>
+<section class="nojs-pf"><h3>Datadog <span class="muted">(Vendor links only)</span></h3>
+<p>No checked steps yet. Count this platform as Unknown and follow the vendor's own guidance.</p>
+<ul><li><a href="https://docs.datadoghq.com/account_management/api-app-keys/">API and Application Keys</a> (checked 2026-12-24)</li><li><a href="https://status.datadoghq.com/">Datadog US1 Status</a> (checked 2026-12-24)</li><li><a href="https://help.datadoghq.com/">DatadogDatadog Support | Help Centersecurity-platformrumcidashboardrumsecurity-platformcidashboardIc</a> (checked 2026-12-24)</li><li><a href="https://docs.datadoghq.com/">Datadog Docs</a> (checked 2026-12-24)</li></ul>
+</section>
+<section class="nojs-pf"><h3>Snowflake <span class="muted">(Vendor links only)</span></h3>
+<p>No checked steps yet. Count this platform as Unknown and follow the vendor's own guidance.</p>
+<ul><li><a href="https://docs.snowflake.com/en/sql-reference/sql/alter-user">ALTER USER | Snowflake Documentation</a> (checked 2026-12-24)</li><li><a href="https://status.snowflake.com/">Snowflake Status</a> (checked 2026-12-24)</li><li><a href="https://docs.snowflake.com/en/user-guide/contacting-support">Contacting Snowflake Support | Snowflake Documentation</a> (checked 2026-12-24)</li><li><a href="https://docs.snowflake.com/">Snowflake Documentation</a> (checked 2026-12-24)</li></ul>
+</section>
+<section class="nojs-pf"><h3>Splunk <span class="muted">(Vendor links only)</span></h3>
+<p>No checked steps yet. Count this platform as Unknown and follow the vendor's own guidance.</p>
+<ul><li><a href="https://help.splunk.com/en/splunk-cloud-platform/administer/manage-users-and-security/10.5.2605/authenticate-into-the-splunk-platform-with-tokens/enable-or-disable-token-authentication">Enable or disable token authentication | Splunk Cloud Platform (last updated 2026-06-26T17:15:14.912</a> (checked 2026-12-24)</li><li><a href="https://advisory.splunk.com/">Splunk Vulnerability Disclosure</a> (checked 2026-12-24)</li><li><a href="https://help.splunk.com/">Splunk Docs - Home</a> (checked 2026-12-24)</li></ul>
+</section>
+<section class="nojs-pf"><h3>CrowdStrike Falcon <span class="muted">(Vendor links only)</span></h3>
+<p>No checked steps yet. Count this platform as Unknown and follow the vendor's own guidance.</p>
+<ul><li><a href="https://developer.crowdstrike.com/api-reference/collections/oauth2/">OAuth2 | CrowdStrike Developer Center</a> (checked 2026-12-24)</li><li><a href="https://developer.crowdstrike.com/">CrowdStrike Developer Center | CrowdStrike Developer Center</a> (checked 2026-12-24)</li></ul>
+</section>
+<section class="nojs-pf"><h3>Jamf Pro <span class="muted">(Vendor links only)</span></h3>
+<p>No checked steps yet. Count this platform as Unknown and follow the vendor's own guidance.</p>
+<ul><li><a href="https://status.jamf.com/">Jamf Status</a> (checked 2026-12-24)</li><li><a href="https://www.jamf.com/support/">Jamf Support for MDM solutionsJamfJamfJamf</a> (checked 2026-12-24)</li><li><a href="https://learn.jamf.com/">Jamf Learning Hub</a> (checked 2026-12-24)</li></ul>
+</section>
+<section class="nojs-pf"><h3>Microsoft Intune <span class="muted">(Vendor links only)</span></h3>
+<p>No checked steps yet. Count this platform as Unknown and follow the vendor's own guidance.</p>
+<ul><li><a href="https://learn.microsoft.com/en-us/intune/fundamentals/role-based-access-control/multi-admin-approval">Use Multi Admin Approval in Intune - Microsoft Intune | Microsoft Learn</a> (checked 2026-12-24)</li><li><a href="https://msrc.microsoft.com/update-guide">Security Update Guide - Microsoft Security Response Center</a> (checked 2026-12-24)</li><li><a href="https://status.cloud.microsoft/">Microsoft service health status</a> (checked 2026-12-24)</li><li><a href="https://learn.microsoft.com/en-us/intune/">Microsoft Intune documentation - Microsoft Intune | Microsoft Learn</a> (checked 2026-12-24)</li></ul>
+</section>
+<section class="nojs-pf"><h3>Palo Alto Networks <span class="muted">(Vendor links only)</span></h3>
+<p>No checked steps yet. Count this platform as Unknown and follow the vendor's own guidance.</p>
+<ul><li><a href="https://docs.paloaltonetworks.com/pan-os/10-2/pan-os-admin/firewall-administration/manage-firewall-administrators/configure-administrative-accounts-and-authentication/configure-api-key-lifetime">Configure API Key Lifetime</a> (checked 2026-12-24)</li><li><a href="https://security.paloaltonetworks.com/">Palo Alto Networks Security Advisories</a> (checked 2026-12-24)</li><li><a href="https://status.paloaltonetworks.com/">Palo Alto Networks Cloud Services Status</a> (checked 2026-12-24)</li><li><a href="https://support.paloaltonetworks.com/">Customer Support Portal- Palo Alto Networks</a> (checked 2026-12-24)</li><li><a href="https://docs.paloaltonetworks.com/">Palo Alto Networks | TechDocs Home</a> (checked 2026-12-24)</li></ul>
+</section>
+<section class="nojs-pf"><h3>Zscaler <span class="muted">(Vendor links only)</span></h3>
+<p>No checked steps yet. Count this platform as Unknown and follow the vendor's own guidance.</p>
+<ul><li><a href="https://trust.zscaler.com/">Zscaler Trust</a> (checked 2026-12-24)</li></ul>
+</section>
+<!-- NOJS:END -->
+  </section>
+</main>
+
+<pre id="print-note" class="print-only"></pre>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>KillSwitch gives recommendations, not vendor instructions. Products change and every incident is different. Always follow each vendor's most recent guidance about your event first.</p>
+    <p>Independent and not affiliated with any vendor. A checklist aid, not a guarantee. "Closed by your checks" means you confirmed it, not KillSwitch.</p>
+    <p>Created by <a href="https://github.com/indocanadian416">Pratik</a> · <a href="https://github.com/indocanadian416/KillSwitch">Source and rules</a> · MIT licence</p>
+  </div>
+</footer>
+</body>
+</html>

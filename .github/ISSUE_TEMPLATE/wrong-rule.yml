@@ -1,0 +1,24 @@
+name: Wrong rule
+description: A step, clock, way back in or note does not match the vendor's page.
+labels: [rule]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not include real incident data**: no real account names, key IDs, log extracts or tenant screenshots. Use made-up values such as jane@example.com.
+  - type: input
+    id: platform
+    attributes: { label: "Platform", placeholder: "e.g. Okta" }
+    validations: { required: true }
+  - type: textarea
+    id: rule
+    attributes: { label: "Which item is wrong?", description: "Copy the item's title from the page." }
+    validations: { required: true }
+  - type: input
+    id: link
+    attributes: { label: "Official vendor page that shows the correct behaviour", placeholder: "https://" }
+    validations: { required: true }
+  - type: textarea
+    id: says
+    attributes: { label: "What the vendor page says", description: "A short quote is enough." }
+    validations: { required: true }

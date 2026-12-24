@@ -1,0 +1,164 @@
+{
+  "schema": 1,
+  "id": "aws",
+  "name": "AWS",
+  "vendor": "AWS",
+  "coverage": "full",
+  "vendorBox": {
+    "guide": "aws-disable-temp-creds",
+    "news": "aws-bulletins",
+    "status": "aws-health",
+    "help": "aws-support",
+    "learn": "aws-iam-docs"
+  },
+  "dependsNotes": [
+    {
+      "text": "If people reach AWS through IAM Identity Center, AWS says role sessions from permission sets must be revoked in IAM Identity Center.",
+      "source": "aws-revoke-role-sessions"
+    }
+  ],
+  "steps": [
+    {
+      "id": "deactivate-keys",
+      "group": "people",
+      "title": "Deactivate the user's access keys",
+      "where": "IAM console: Users > the user > Security credentials > Access keys > Deactivate. Delete them later, after the investigation.",
+      "source": "aws-access-keys-update",
+      "warning": "Anything that uses these keys stops working. Keep the key IDs for the investigation."
+    },
+    {
+      "id": "deny-user",
+      "group": "people",
+      "title": "Remove the user's permissions with a deny policy",
+      "where": "IAM console: attach a policy to the user that denies all actions.",
+      "source": "aws-disable-temp-creds",
+      "detail": "AWS says temporary credentials stay valid until they expire, and requests fail once their permissions are removed.",
+      "warning": "The user can no longer do anything in AWS."
+    },
+    {
+      "id": "console-password",
+      "group": "people",
+      "title": "Change or remove the console password",
+      "where": "IAM console: Users > the user > Security credentials > Console password.",
+      "source": "aws-passwords"
+    },
+    {
+      "id": "mfa-devices",
+      "group": "people",
+      "title": "Deactivate MFA devices you do not recognise",
+      "where": "IAM console: Users > the user > Security credentials > MFA.",
+      "source": "aws-mfa-deactivate"
+    },
+    {
+      "id": "revoke-role-sessions",
+      "group": "nonhuman",
+      "title": "Revoke active sessions for roles the user could assume",
+      "where": "IAM console: Roles > the role > Revoke sessions (adds the AWSRevokeOlderSessions policy).",
+      "source": "aws-revoke-role-sessions",
+      "warning": "AWS says this denies every current session of the role, not only the attacker's. People may lose unsaved work."
+    }
+  ],
+  "ways": [
+    {
+      "id": "access-keys",
+      "group": "people",
+      "title": "Long-term access keys",
+      "requires": [
+        [
+          "deactivate-keys"
+        ]
+      ],
+      "source": "aws-access-keys-update"
+    },
+    {
+      "id": "user-temp-creds",
+      "group": "people",
+      "title": "Temporary credentials made from the user's keys",
+      "requires": [
+        [
+          "deny-user"
+        ]
+      ],
+      "source": "aws-disable-temp-creds",
+      "detail": "Deactivating keys alone does not stop temporary credentials that were already made from them."
+    },
+    {
+      "id": "console",
+      "group": "people",
+      "title": "Console password sign-in",
+      "requires": [
+        [
+          "console-password"
+        ]
+      ],
+      "source": "aws-passwords"
+    },
+    {
+      "id": "mfa",
+      "group": "people",
+      "title": "MFA devices the attacker added",
+      "requires": [
+        [
+          "mfa-devices"
+        ]
+      ],
+      "source": "aws-mfa-deactivate"
+    },
+    {
+      "id": "role-sessions",
+      "group": "nonhuman",
+      "title": "Sessions of roles the user assumed",
+      "requires": [
+        [
+          "revoke-role-sessions"
+        ],
+        [
+          "deactivate-keys",
+          "deny-user"
+        ]
+      ],
+      "source": "aws-revoke-role-sessions",
+      "order": [
+        {
+          "first": [
+            "deactivate-keys",
+            "deny-user"
+          ],
+          "then": "revoke-role-sessions",
+          "why": "AWS says the revoke only applies to sessions created before it. While the user's keys still work, the attacker can assume the role again and get new credentials. Cut off the user first, then revoke role sessions again."
+        }
+      ]
+    }
+  ],
+  "clocks": [],
+  "mistakes": [
+    {
+      "text": "Revoking role sessions only affects credentials issued before the revoke. Anyone who can still assume the role gets new ones.",
+      "source": "aws-revoke-role-sessions"
+    },
+    {
+      "text": "Temporary credentials stay valid until they expire, up to 36 hours, unless you remove their permissions.",
+      "source": "aws-disable-temp-creds"
+    },
+    {
+      "text": "Role sessions created from IAM Identity Center permission sets must be revoked in IAM Identity Center.",
+      "source": "aws-revoke-role-sessions"
+    },
+    {
+      "text": "Revoking role sessions denies everyone using the role, not only the attacker.",
+      "source": "aws-revoke-role-sessions"
+    },
+    {
+      "text": "AWS says you cannot revoke the session for a service-linked role.",
+      "source": "aws-revoke-role-sessions"
+    }
+  ],
+  "logs": {
+    "own": {
+      "name": "AWS CloudTrail",
+      "source": "aws-cloudtrail-history"
+    },
+    "sentinel": true,
+    "logscale": false
+  }
+}

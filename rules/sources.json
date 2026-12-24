@@ -1,0 +1,1964 @@
+{
+  "sources": [
+    {
+      "id": "ms-revoke-access",
+      "vendor": "Microsoft",
+      "title": "Revoke user access in an emergency in Microsoft Entra ID - Microsoft Entra ID | Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/users/users-revoke-access",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "access tokens issued by Microsoft Entra ID last for 1 hour",
+      "kind": "rule",
+      "raw": "https://raw.githubusercontent.com/MicrosoftDocs/entra-docs/main/docs/identity/users/users-revoke-access.md"
+    },
+    {
+      "id": "ms-access-tokens",
+      "vendor": "Microsoft",
+      "title": "Access tokens in the Microsoft identity platform - Microsoft identity platform | Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/entra/identity-platform/access-tokens",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "a random value ranging between 60-90 minutes",
+      "kind": "rule",
+      "raw": "https://raw.githubusercontent.com/MicrosoftDocs/entra-docs/main/docs/identity-platform/access-tokens.md"
+    },
+    {
+      "id": "ms-cae",
+      "vendor": "Microsoft",
+      "title": "Continuous access evaluation in Microsoft Entra - Microsoft Entra ID | Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-continuous-access-evaluation",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Password for a user is changed or reset",
+      "kind": "rule",
+      "raw": "https://raw.githubusercontent.com/MicrosoftDocs/entra-docs/main/docs/identity/conditional-access/concept-continuous-access-evaluation.md"
+    },
+    {
+      "id": "ms-mfa-methods",
+      "vendor": "Microsoft",
+      "title": "Manage authentication methods for Microsoft Entra multifactor authentication - Microsoft Entra ID | Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/howto-mfa-userdevicesettings",
+      "checked": "2026-12-24",
+      "appliesTo": "Microsoft Entra ID; Authentication Administrator role or higher",
+      "phrase": "Revoke sessions invalidates a user's refresh tokens",
+      "kind": "rule"
+    },
+    {
+      "id": "ms-app-permissions",
+      "vendor": "Microsoft",
+      "title": "Review permissions granted to enterprise applications - Microsoft Entra ID | Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/manage-application-permissions",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "revoke these permissions using Microsoft Graph API calls or PowerShell cmdlets",
+      "kind": "rule",
+      "raw": "https://raw.githubusercontent.com/MicrosoftDocs/entra-docs/main/docs/identity/enterprise-apps/manage-application-permissions.md"
+    },
+    {
+      "id": "ms-app-consent-playbook",
+      "vendor": "Microsoft",
+      "title": "App consent grant investigation | Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/security/zero-trust/security-operations-playbook-app-consent",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "it's better to disable it than to delete it",
+      "kind": "rule"
+    },
+    {
+      "id": "ms-malicious-app-playbook",
+      "vendor": "Microsoft",
+      "title": "Compromised and malicious applications investigation | Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/security/zero-trust/security-operations-playbook-compromised-malicious-app",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Check whether there are newly created or unexpected credentials assigned",
+      "kind": "rule"
+    },
+    {
+      "id": "ms-compromised-mailbox",
+      "vendor": "Microsoft",
+      "title": "Respond to a compromised email account in Microsoft 365 - Microsoft Defender for Office 365 | Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/defender-office-365/responding-to-a-compromised-email-account",
+      "checked": "2026-12-24",
+      "appliesTo": "Microsoft 365 cloud mailboxes (Exchange Online)",
+      "phrase": "Remove any suspicious mailbox forwarding that the attacker added",
+      "kind": "rule"
+    },
+    {
+      "id": "ms-entra-signin-logs",
+      "vendor": "Microsoft",
+      "title": "Sign-in logs in Microsoft Entra ID - Microsoft Entra ID | Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/monitoring-health/concept-sign-ins",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Microsoft Entra logs all sign-ins into a Microsoft Entra tenant",
+      "kind": "rule"
+    },
+    {
+      "id": "ms-entra-audit-logs",
+      "vendor": "Microsoft",
+      "title": "Learn about the audit logs in Microsoft Entra ID - Microsoft Entra ID | Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/monitoring-health/concept-audit-logs",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Changes to applications, groups, users, and licenses are all captured",
+      "kind": "rule"
+    },
+    {
+      "id": "ms-table-signinlogs",
+      "vendor": "Microsoft",
+      "title": "Azure Monitor Logs reference - SigninLogs - Azure Monitor | Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/signinlogs",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "UserPrincipalName",
+      "kind": "rule"
+    },
+    {
+      "id": "ms-table-noninteractive",
+      "vendor": "Microsoft",
+      "title": "Azure Monitor Logs reference - AADNonInteractiveUserSignInLogs - Azure Monitor | Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadnoninteractiveusersigninlogs",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "UserPrincipalName",
+      "kind": "rule"
+    },
+    {
+      "id": "ms-table-auditlogs",
+      "vendor": "Microsoft",
+      "title": "Azure Monitor Logs reference - AuditLogs - Azure Monitor | Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "TargetResources",
+      "kind": "rule"
+    },
+    {
+      "id": "ms-table-awscloudtrail",
+      "vendor": "Microsoft",
+      "title": "Azure Monitor Logs reference - AWSCloudTrail - Azure Monitor | Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/awscloudtrail",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "UserIdentityArn",
+      "kind": "rule"
+    },
+    {
+      "id": "ms-sentinel-connectors",
+      "vendor": "Microsoft",
+      "title": "Find your Microsoft Sentinel data connector | Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/sentinel/data-connectors-reference",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "GitHubAuditLogsV2_CL",
+      "kind": "rule"
+    },
+    {
+      "id": "ms-msrc",
+      "vendor": "Microsoft",
+      "title": "Security Update Guide - Microsoft Security Response Center",
+      "url": "https://msrc.microsoft.com/update-guide",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Security Update Guide",
+      "kind": "link"
+    },
+    {
+      "id": "ms-status",
+      "vendor": "Microsoft",
+      "title": "Microsoft service health status",
+      "url": "https://status.cloud.microsoft/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Microsoft service health status",
+      "kind": "link"
+    },
+    {
+      "id": "ms-entra-support",
+      "vendor": "Microsoft",
+      "title": "Find help and get support for Microsoft Entra - Microsoft Entra | Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/entra/fundamentals/how-to-get-support",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Find help and get support for Microsoft Entra",
+      "kind": "link"
+    },
+    {
+      "id": "ms-entra-docs",
+      "vendor": "Microsoft",
+      "title": "Microsoft Entra documentation | Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/entra/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Microsoft Entra documentation",
+      "kind": "link"
+    },
+    {
+      "id": "okta-revoke-sessions",
+      "vendor": "Okta",
+      "title": "Revoke all user sessions",
+      "url": "https://help.okta.com/en-us/content/topics/security/slo/session-revoke.htm",
+      "checked": "2026-12-24",
+      "appliesTo": "Okta Classic Engine help publication",
+      "phrase": "signed out of Okta sessions on all devices and browsers",
+      "kind": "rule"
+    },
+    {
+      "id": "okta-suspend",
+      "vendor": "Okta",
+      "title": "Suspend and unsuspend users",
+      "url": "https://help.okta.com/en-us/content/topics/users-groups-profiles/usgp-suspend.htm",
+      "checked": "2026-12-24",
+      "appliesTo": "Okta Classic Engine help publication",
+      "phrase": "Suspended users' app and group memberships are maintained",
+      "kind": "rule"
+    },
+    {
+      "id": "okta-reset-mfa",
+      "vendor": "Okta",
+      "title": "Reset multifactor authentication for users",
+      "url": "https://help.okta.com/en-us/content/topics/security/mfa/mfa-reset-users.htm",
+      "checked": "2026-12-24",
+      "appliesTo": "Okta Classic Engine help publication",
+      "phrase": "enrollment in their factors is canceled",
+      "kind": "rule"
+    },
+    {
+      "id": "okta-api-tokens",
+      "vendor": "Okta",
+      "title": "Manage Okta API tokens",
+      "url": "https://help.okta.com/en-us/content/topics/security/api.htm",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Tokens issued by deactivated users are rejected.",
+      "kind": "rule"
+    },
+    {
+      "id": "okta-revoke-tokens",
+      "vendor": "Okta",
+      "title": "Revoke Tokens | Okta Developer",
+      "url": "https://developer.okta.com/docs/guides/revoke-tokens/main/",
+      "checked": "2026-12-24",
+      "appliesTo": "Okta Classic Engine (the page says so)",
+      "phrase": "Revoking an access token doesn't revoke the associated refresh token.",
+      "kind": "rule"
+    },
+    {
+      "id": "okta-token-lifetime",
+      "vendor": "Okta",
+      "title": "OpenID Connect & OAuth 2.0 | Okta Developer",
+      "url": "https://developer.okta.com/docs/api/openapi/okta-oauth/guides/overview/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "the lifetime of the JWT tokens is hard-coded",
+      "kind": "rule",
+      "verifiedWith": "rendered page"
+    },
+    {
+      "id": "okta-event-hooks",
+      "vendor": "Okta",
+      "title": "Event hooks concepts | Okta Developer",
+      "url": "https://developer.okta.com/docs/concepts/event-hooks/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "maximum of 25 active and verified event hooks",
+      "kind": "rule"
+    },
+    {
+      "id": "okta-idp",
+      "vendor": "Okta",
+      "title": "Identity Providers",
+      "url": "https://help.okta.com/en-us/content/topics/security/identity_providers.htm",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Identity Providers (IdPs) are services that manage user accounts.",
+      "kind": "rule"
+    },
+    {
+      "id": "okta-system-log",
+      "vendor": "Okta",
+      "title": "System Log query | Okta Developer",
+      "url": "https://developer.okta.com/docs/reference/system-log-query/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "near real-time, read-only access to your org's System Log",
+      "kind": "rule"
+    },
+    {
+      "id": "okta-advisories",
+      "vendor": "Okta",
+      "title": "Okta security advisories",
+      "url": "https://trust.okta.com/security-advisories/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Okta security advisories",
+      "kind": "link"
+    },
+    {
+      "id": "okta-status",
+      "vendor": "Okta",
+      "title": "Okta Status | System Status",
+      "url": "https://status.okta.com/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Okta Status",
+      "kind": "link"
+    },
+    {
+      "id": "okta-support",
+      "vendor": "Okta",
+      "title": "Okta Support Center",
+      "url": "https://support.okta.com/help/s/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Okta Support",
+      "kind": "link"
+    },
+    {
+      "id": "okta-docs",
+      "vendor": "Okta",
+      "title": "Okta Documentation",
+      "url": "https://help.okta.com/en-us/content/index.htm",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Okta Documentation",
+      "kind": "link"
+    },
+    {
+      "id": "gh-token-expiration",
+      "vendor": "GitHub",
+      "title": "Token expiration and revocation - GitHub Docs",
+      "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/token-expiration-and-revocation",
+      "checked": "2026-12-24",
+      "appliesTo": "GitHub.com (Free, Pro, Team, Enterprise Cloud)",
+      "phrase": "will expire after eight hours by default",
+      "kind": "rule",
+      "raw": "https://raw.githubusercontent.com/github/docs/main/content/authentication/keeping-your-account-and-data-secure/token-expiration-and-revocation.md"
+    },
+    {
+      "id": "gh-revoking-credentials",
+      "vendor": "GitHub",
+      "title": "Revoking your credentials - GitHub Docs",
+      "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/revoking-your-credentials",
+      "checked": "2026-12-24",
+      "appliesTo": "GitHub.com (Free, Pro, Team, Enterprise Cloud)",
+      "phrase": "but does not delete the credentials themselves",
+      "kind": "rule",
+      "raw": "https://raw.githubusercontent.com/github/docs/main/content/authentication/keeping-your-account-and-data-secure/revoking-your-credentials.md"
+    },
+    {
+      "id": "gh-preventing",
+      "vendor": "GitHub",
+      "title": "Preventing unauthorized access - GitHub Docs",
+      "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/preventing-unauthorized-access",
+      "checked": "2026-12-24",
+      "appliesTo": "GitHub.com (Free, Pro, Team, Enterprise Cloud)",
+      "phrase": "Review the webhooks on your repositories.",
+      "kind": "rule",
+      "raw": "https://raw.githubusercontent.com/github/docs/main/content/authentication/keeping-your-account-and-data-secure/preventing-unauthorized-access.md"
+    },
+    {
+      "id": "gh-sessions",
+      "vendor": "GitHub",
+      "title": "Viewing and managing your sessions - GitHub Docs",
+      "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/viewing-and-managing-your-sessions",
+      "checked": "2026-12-24",
+      "appliesTo": "GitHub.com (Free, Pro, Team, Enterprise Cloud)",
+      "phrase": "revoke any sessions that you don't recognize",
+      "kind": "rule",
+      "raw": "https://raw.githubusercontent.com/github/docs/main/content/authentication/keeping-your-account-and-data-secure/viewing-and-managing-your-sessions.md"
+    },
+    {
+      "id": "gh-ssh-keys",
+      "vendor": "GitHub",
+      "title": "Reviewing your SSH keys - GitHub Docs",
+      "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/reviewing-your-ssh-keys",
+      "checked": "2026-12-24",
+      "appliesTo": "GitHub.com (Free, Pro, Team, Enterprise Cloud)",
+      "phrase": "ensure that an attacker no longer has access to your repositories",
+      "kind": "rule",
+      "raw": "https://raw.githubusercontent.com/github/docs/main/content/authentication/keeping-your-account-and-data-secure/reviewing-your-ssh-keys.md"
+    },
+    {
+      "id": "gh-deploy-keys",
+      "vendor": "GitHub",
+      "title": "Reviewing your deploy keys - GitHub Docs",
+      "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/reviewing-your-deploy-keys",
+      "checked": "2026-12-24",
+      "appliesTo": "GitHub.com (Free, Pro, Team, Enterprise Cloud)",
+      "phrase": "aren't any unauthorized (or possibly compromised) keys",
+      "kind": "rule",
+      "raw": "https://raw.githubusercontent.com/github/docs/main/content/authentication/keeping-your-account-and-data-secure/reviewing-your-deploy-keys.md"
+    },
+    {
+      "id": "gh-oauth-apps",
+      "vendor": "GitHub",
+      "title": "Reviewing your authorized OAuth apps - GitHub Docs",
+      "url": "https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/reviewing-your-authorized-oauth-apps",
+      "checked": "2026-12-24",
+      "appliesTo": "GitHub.com (Free, Pro, Team, Enterprise Cloud)",
+      "phrase": "no new applications with expansive permissions are authorized",
+      "kind": "rule",
+      "raw": "https://raw.githubusercontent.com/github/docs/main/content/apps/oauth-apps/using-oauth-apps/reviewing-your-authorized-oauth-apps.md"
+    },
+    {
+      "id": "gh-pats",
+      "vendor": "GitHub",
+      "title": "Managing your personal access tokens - GitHub Docs",
+      "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens",
+      "checked": "2026-12-24",
+      "appliesTo": "GitHub.com (Free, Pro, Team, Enterprise Cloud)",
+      "phrase": "the deploy key will also be deleted",
+      "kind": "rule",
+      "raw": "https://raw.githubusercontent.com/github/docs/main/content/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens.md"
+    },
+    {
+      "id": "gh-org-pats",
+      "vendor": "GitHub",
+      "title": "Reviewing and revoking personal access tokens in your organization - GitHub Docs",
+      "url": "https://docs.github.com/en/organizations/managing-programmatic-access-to-your-organization/reviewing-and-revoking-personal-access-tokens-in-your-organization",
+      "checked": "2026-12-24",
+      "appliesTo": "GitHub.com (Free, Pro, Team, Enterprise Cloud)",
+      "phrase": "SSH keys created by the token will continue to work",
+      "kind": "rule",
+      "raw": "https://raw.githubusercontent.com/github/docs/main/content/organizations/managing-programmatic-access-to-your-organization/reviewing-and-revoking-personal-access-tokens-in-your-organization.md"
+    },
+    {
+      "id": "gh-security-log",
+      "vendor": "GitHub",
+      "title": "Reviewing your security log - GitHub Docs",
+      "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/reviewing-your-security-log",
+      "checked": "2026-12-24",
+      "appliesTo": "GitHub.com (Free, Pro, Team, Enterprise Cloud)",
+      "phrase": "actions others have performed that involve you",
+      "kind": "rule",
+      "raw": "https://raw.githubusercontent.com/github/docs/main/content/authentication/keeping-your-account-and-data-secure/reviewing-your-security-log.md"
+    },
+    {
+      "id": "gh-org-audit-log",
+      "vendor": "GitHub",
+      "title": "Reviewing the audit log for your organization - GitHub Docs",
+      "url": "https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/reviewing-the-audit-log-for-your-organization",
+      "checked": "2026-12-24",
+      "appliesTo": "GitHub.com (Free, Pro, Team, Enterprise Cloud)",
+      "phrase": "quickly review the actions performed by members of your organization",
+      "kind": "rule",
+      "raw": "https://raw.githubusercontent.com/github/docs/main/content/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/reviewing-the-audit-log-for-your-organization.md"
+    },
+    {
+      "id": "gh-status",
+      "vendor": "GitHub",
+      "title": "GitHub Status",
+      "url": "https://www.githubstatus.com/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "GitHub Status",
+      "kind": "link"
+    },
+    {
+      "id": "gh-support",
+      "vendor": "GitHub",
+      "title": "GitHub Help: GitHub Documentation, AI Search & Support",
+      "url": "https://support.github.com/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "GitHub Help",
+      "kind": "link"
+    },
+    {
+      "id": "gh-docs",
+      "vendor": "GitHub",
+      "title": "GitHub Docs",
+      "url": "https://docs.github.com/en",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "GitHub Docs",
+      "kind": "link"
+    },
+    {
+      "id": "aws-revoke-role-sessions",
+      "vendor": "AWS",
+      "title": "Revoke IAM role temporary security credentials - AWS Identity and Access Management",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_revoke-sessions.html",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "then the deny policy does not apply to that user",
+      "kind": "rule"
+    },
+    {
+      "id": "aws-disable-temp-creds",
+      "vendor": "AWS",
+      "title": "Disabling permissions for temporary security credentials - AWS Identity and Access Management",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_control-access_disable-perms.html",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Temporary security credentials are valid until they expire.",
+      "kind": "rule"
+    },
+    {
+      "id": "aws-access-keys-update",
+      "vendor": "AWS",
+      "title": "Update access keys - AWS Identity and Access Management",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id-credentials-access-keys-update.html",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "first Deactivate and then confirm the deletion",
+      "kind": "rule"
+    },
+    {
+      "id": "aws-passwords",
+      "vendor": "AWS",
+      "title": "Manage passwords for IAM users - AWS Identity and Access Management",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_passwords_admin-change-user.html",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "You can create, change, or delete a password for an IAM user",
+      "kind": "rule"
+    },
+    {
+      "id": "aws-mfa-deactivate",
+      "vendor": "AWS",
+      "title": "Deactivate an MFA device - AWS Identity and Access Management",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_disable.html",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "you can deactivate the device for another IAM user",
+      "kind": "rule"
+    },
+    {
+      "id": "aws-cloudtrail-history",
+      "vendor": "AWS",
+      "title": "Working with CloudTrail event history - AWS CloudTrail",
+      "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "immutable record of the past 90 days of management events",
+      "kind": "rule"
+    },
+    {
+      "id": "aws-bulletins",
+      "vendor": "AWS",
+      "title": "Security Bulletins - Amazon Web Services",
+      "url": "https://aws.amazon.com/security/security-bulletins/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Security Bulletins",
+      "kind": "link"
+    },
+    {
+      "id": "aws-health",
+      "vendor": "AWS",
+      "title": "AWS Health Dashboard",
+      "url": "https://health.aws.amazon.com/health/status",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "health",
+      "kind": "link",
+      "note": "Page content loads with JavaScript; title not readable by our checker."
+    },
+    {
+      "id": "aws-support",
+      "vendor": "AWS",
+      "title": "Getting started with AWS Support - AWS Support",
+      "url": "https://docs.aws.amazon.com/awssupport/latest/user/getting-started.html",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Getting started with AWS Support",
+      "kind": "link"
+    },
+    {
+      "id": "aws-iam-docs",
+      "vendor": "AWS",
+      "title": "Manage access keys for IAM users - AWS Identity and Access Management",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Manage access keys for IAM users",
+      "kind": "link"
+    },
+    {
+      "id": "gw-identify-secure",
+      "vendor": "Google",
+      "title": "Identify and secure compromised accounts  |  Support & troubleshooting  |  Google Workspace Help",
+      "url": "https://knowledge.workspace.google.com/admin/support/troubleshooting/identify-and-secure-compromised-accounts",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Suspending a user resets the user's sign-in cookies and OAuth tokens.",
+      "kind": "rule"
+    },
+    {
+      "id": "gw-schools-checklist",
+      "vendor": "Google",
+      "title": "Security checklist for schools and education institutions  |  Security & data protection  |  Google Workspace Help",
+      "url": "https://knowledge.workspace.google.com/admin/security/security-checklist-for-schools-and-education-institutions",
+      "checked": "2026-12-24",
+      "appliesTo": "Written for Google Workspace for Education; we use it only where it is more cautious than the general pages",
+      "phrase": "Suspending an account doesn't revoke stored OAuth 2.0 tokens",
+      "kind": "rule"
+    },
+    {
+      "id": "gw-user-security",
+      "vendor": "Google",
+      "title": "Manage a user's security settings  |  Security & data protection  |  Google Workspace Help",
+      "url": "https://knowledge.workspace.google.com/admin/security/manage-a-users-security-settings",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "terminate their SSO session before resetting their Google sign-in cookies",
+      "kind": "rule"
+    },
+    {
+      "id": "gw-oauth-revocation",
+      "vendor": "Google",
+      "title": "Automatic OAuth 2.0 token revocation upon password change  |  Apps & integrations  |  Google Workspace Help",
+      "url": "https://knowledge.workspace.google.com/admin/apps/automatic-oauth-20-token-revocation-upon-password-change",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "does not include applications built on Apps Script",
+      "kind": "rule"
+    },
+    {
+      "id": "gw-reset-password",
+      "vendor": "Google",
+      "title": "Reset a user's password  |  User management  |  Google Workspace Help",
+      "url": "https://knowledge.workspace.google.com/admin/users/reset-a-users-password",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "you should also reset the user's sign-in cookies",
+      "kind": "rule"
+    },
+    {
+      "id": "gw-user-log-events",
+      "vendor": "Google",
+      "title": "User log events  |  Reports & monitoring  |  Google Workspace Help",
+      "url": "https://knowledge.workspace.google.com/admin/reports/user-log-events",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "you can run searches and take action on",
+      "kind": "rule"
+    },
+    {
+      "id": "gw-status",
+      "vendor": "Google",
+      "title": "Google Workspace Status Dashboard",
+      "url": "https://www.google.com/appsstatus/dashboard/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Google Workspace Status Dashboard",
+      "kind": "link"
+    },
+    {
+      "id": "gw-contact",
+      "vendor": "Google",
+      "title": "Contact Google Workspace support  |  Support & troubleshooting  |  Google Workspace Help",
+      "url": "https://knowledge.workspace.google.com/admin/support/contact-google-workspace-support",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Contact Google Workspace support",
+      "kind": "link"
+    },
+    {
+      "id": "cloudflare-guide",
+      "vendor": "Cloudflare",
+      "title": "Secure compromised account · Cloudflare Fundamentals docs",
+      "url": "https://developers.cloudflare.com/fundamentals/account/account-security/secure-a-compromised-account/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Secure compromised account",
+      "kind": "link"
+    },
+    {
+      "id": "cloudflare-status",
+      "vendor": "Cloudflare",
+      "title": "Cloudflare Status",
+      "url": "https://www.cloudflarestatus.com/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Cloudflare Status",
+      "kind": "link"
+    },
+    {
+      "id": "cloudflare-help",
+      "vendor": "Cloudflare",
+      "title": "Contacting Cloudflare Support · Cloudflare Support docs",
+      "url": "https://developers.cloudflare.com/support/contacting-cloudflare-support/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Contacting Cloudflare Support",
+      "kind": "link"
+    },
+    {
+      "id": "cloudflare-learn",
+      "vendor": "Cloudflare",
+      "title": "Cloudflare Developer Docs | Cloudflare Docs",
+      "url": "https://developers.cloudflare.com/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Cloudflare Developer Docs",
+      "kind": "link"
+    },
+    {
+      "id": "gcp-guide",
+      "vendor": "Google Cloud",
+      "title": "Respond to compromised Google Cloud credentials  |  Security  |  Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/docs/security/compromised-credentials",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Respond to compromised Google Cloud credentials",
+      "kind": "link"
+    },
+    {
+      "id": "gcp-news",
+      "vendor": "Google Cloud",
+      "title": "Security bulletins  |  Cloud Customer Care  |  Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/support/bulletins",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Security bulletins",
+      "kind": "link"
+    },
+    {
+      "id": "gcp-status",
+      "vendor": "Google Cloud",
+      "title": "Google Cloud Service Health",
+      "url": "https://status.cloud.google.com/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Google Cloud Service Health",
+      "kind": "link"
+    },
+    {
+      "id": "gcp-help",
+      "vendor": "Google Cloud",
+      "title": "Customer Care | Google Cloud",
+      "url": "https://cloud.google.com/support",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Customer Care",
+      "kind": "link"
+    },
+    {
+      "id": "gcp-learn",
+      "vendor": "Google Cloud",
+      "title": "Google Cloud Documentation",
+      "url": "https://docs.cloud.google.com/docs",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Google Cloud Documentation",
+      "kind": "link"
+    },
+    {
+      "id": "azure-guide",
+      "vendor": "Microsoft",
+      "title": "Contain and recover from an active AI-enabled intrusion in Microsoft cloud | Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/security/saf/scenarios/minimize-damage/ai-enabled-attacks-contain-recover",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Contain and recover from an active AI-enabled intrusion in Microsoft",
+      "kind": "link"
+    },
+    {
+      "id": "azure-news",
+      "vendor": "Microsoft",
+      "title": "Security Update Guide - Microsoft Security Response Center",
+      "url": "https://msrc.microsoft.com/update-guide",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Security Update Guide",
+      "kind": "link"
+    },
+    {
+      "id": "azure-status",
+      "vendor": "Microsoft",
+      "title": "Azure status",
+      "url": "https://azure.status.microsoft/en-us/status",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Azure status",
+      "kind": "link"
+    },
+    {
+      "id": "azure-help",
+      "vendor": "Microsoft",
+      "title": "How to create an Azure support request - Azure portal | Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-portal/supportability/how-to-create-azure-support-request",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "How to create an Azure support request",
+      "kind": "link"
+    },
+    {
+      "id": "azure-learn",
+      "vendor": "Microsoft",
+      "title": "Azure documentation | Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Azure documentation",
+      "kind": "link"
+    },
+    {
+      "id": "netlify-guide",
+      "vendor": "Netlify",
+      "title": "Get started with Netlify CLI | Netlify Docs",
+      "url": "https://docs.netlify.com/api-and-cli-guides/cli-guides/get-started-with-cli/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Get started with Netlify CLI",
+      "kind": "link"
+    },
+    {
+      "id": "netlify-status",
+      "vendor": "Netlify",
+      "title": "Netlify Status",
+      "url": "https://www.netlifystatus.com/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Netlify Status",
+      "kind": "link"
+    },
+    {
+      "id": "netlify-help",
+      "vendor": "Netlify",
+      "title": "Netlify Support",
+      "url": "https://www.netlify.com/support/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Netlify Support",
+      "kind": "link"
+    },
+    {
+      "id": "netlify-learn",
+      "vendor": "Netlify",
+      "title": "Netlify Documentation | Netlify Docs",
+      "url": "https://docs.netlify.com/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Netlify Documentation",
+      "kind": "link"
+    },
+    {
+      "id": "vercel-guide",
+      "vendor": "Vercel",
+      "title": "Security Dashboard | Vercel Documentation",
+      "url": "https://vercel.com/docs/security/security-dashboard",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Security Dashboard",
+      "kind": "link"
+    },
+    {
+      "id": "vercel-status",
+      "vendor": "Vercel",
+      "title": "Vercel Status",
+      "url": "https://www.vercel-status.com/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Vercel Status",
+      "kind": "link"
+    },
+    {
+      "id": "vercel-help",
+      "vendor": "Vercel",
+      "title": "Help",
+      "url": "https://vercel.com/help",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Help",
+      "kind": "link"
+    },
+    {
+      "id": "vercel-learn",
+      "vendor": "Vercel",
+      "title": "Vercel Documentation | Vercel Documentation",
+      "url": "https://vercel.com/docs",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Vercel Documentation",
+      "kind": "link"
+    },
+    {
+      "id": "bitbucket-guide",
+      "vendor": "Atlassian",
+      "title": "Revoke an API token | Bitbucket Cloud | Atlassian Support",
+      "url": "https://support.atlassian.com/bitbucket-cloud/docs/revoke-an-api-token/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Revoke an API token",
+      "kind": "link"
+    },
+    {
+      "id": "bitbucket-news",
+      "vendor": "Atlassian",
+      "title": "Security Advisories & Bulletins | Atlassian",
+      "url": "https://www.atlassian.com/trust/security/advisories",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Security Advisories & Bulletins",
+      "kind": "link"
+    },
+    {
+      "id": "bitbucket-status",
+      "vendor": "Atlassian",
+      "title": "Atlassian Bitbucket Status",
+      "url": "https://bitbucket.status.atlassian.com/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Atlassian Bitbucket Status",
+      "kind": "link"
+    },
+    {
+      "id": "bitbucket-help",
+      "vendor": "Atlassian",
+      "title": "Atlassian Support",
+      "url": "https://support.atlassian.com/contact/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Atlassian Support",
+      "kind": "link"
+    },
+    {
+      "id": "bitbucket-learn",
+      "vendor": "Atlassian",
+      "title": "Bitbucket Cloud support | Bitbucket Cloud | Atlassian Support",
+      "url": "https://support.atlassian.com/bitbucket-cloud/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Bitbucket Cloud support",
+      "kind": "link"
+    },
+    {
+      "id": "dockerhub-guide",
+      "vendor": "Docker",
+      "title": "Create and manage personal access tokens | Docker Docs",
+      "url": "https://docs.docker.com/security/access-tokens/personal-access-tokens/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Create and manage personal access tokens",
+      "kind": "link"
+    },
+    {
+      "id": "dockerhub-news",
+      "vendor": "Docker",
+      "title": "Docker security announcements | Docker Docs",
+      "url": "https://docs.docker.com/security/security-announcements/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Docker security announcements",
+      "kind": "link"
+    },
+    {
+      "id": "dockerhub-status",
+      "vendor": "Docker",
+      "title": "Docker Status",
+      "url": "https://www.dockerstatus.com/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Docker Status",
+      "kind": "link"
+    },
+    {
+      "id": "dockerhub-help",
+      "vendor": "Docker",
+      "title": "Support | Docker",
+      "url": "https://www.docker.com/support/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Support",
+      "kind": "link"
+    },
+    {
+      "id": "dockerhub-learn",
+      "vendor": "Docker",
+      "title": "Docker Docs",
+      "url": "https://docs.docker.com/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Docker Docs",
+      "kind": "link"
+    },
+    {
+      "id": "gitlab-guide",
+      "vendor": "GitLab",
+      "title": "Security incident response | GitLab Docs",
+      "url": "https://docs.gitlab.com/security/responding_to_security_incidents/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Security incident response",
+      "kind": "link"
+    },
+    {
+      "id": "gitlab-status",
+      "vendor": "GitLab",
+      "title": "GitLab System Status",
+      "url": "https://status.gitlab.com/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "GitLab System Status",
+      "kind": "link"
+    },
+    {
+      "id": "gitlab-help",
+      "vendor": "GitLab",
+      "title": "GitLab Support – GitLab, Inc.",
+      "url": "https://about.gitlab.com/support/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "GitLab Support – GitLab, Inc.",
+      "kind": "link"
+    },
+    {
+      "id": "gitlab-learn",
+      "vendor": "GitLab",
+      "title": "GitLab Docs",
+      "url": "https://docs.gitlab.com/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "GitLab Docs",
+      "kind": "link"
+    },
+    {
+      "id": "jfrog-guide",
+      "vendor": "JFrog",
+      "title": "Manage Keys",
+      "url": "https://docs.jfrog.com/installation/docs/manage-keys",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Manage Keys",
+      "kind": "link"
+    },
+    {
+      "id": "jfrog-status",
+      "vendor": "JFrog",
+      "title": "JFrog Cloud Status",
+      "url": "https://status.jfrog.io/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "JFrog Cloud Status",
+      "kind": "link"
+    },
+    {
+      "id": "jfrog-help",
+      "vendor": "JFrog",
+      "title": "JFrog - Get Support",
+      "url": "https://jfrog.com/support/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "JFrog",
+      "kind": "link"
+    },
+    {
+      "id": "jfrog-learn",
+      "vendor": "JFrog",
+      "title": "Welcome to JFrog Docs",
+      "url": "https://docs.jfrog.com/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Welcome to JFrog Docs",
+      "kind": "link"
+    },
+    {
+      "id": "ad-guide",
+      "vendor": "Microsoft",
+      "title": "AD Forest Recovery - Reset the krbtgt password | Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/forest-recovery-guide/ad-forest-recovery-reset-the-krbtgt-password",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "AD Forest Recovery",
+      "kind": "link"
+    },
+    {
+      "id": "ad-news",
+      "vendor": "Microsoft",
+      "title": "Security Update Guide - Microsoft Security Response Center",
+      "url": "https://msrc.microsoft.com/update-guide",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Security Update Guide",
+      "kind": "link"
+    },
+    {
+      "id": "jumpcloud-guide",
+      "vendor": "JumpCloud",
+      "title": "Directory Insights API | JumpCloud Documentation",
+      "url": "https://jumpcloud.com/support/directory-insights-api",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Directory Insights API",
+      "kind": "link"
+    },
+    {
+      "id": "jumpcloud-status",
+      "vendor": "JumpCloud",
+      "title": "JumpCloud Status",
+      "url": "https://status.jumpcloud.com/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "JumpCloud Status",
+      "kind": "link"
+    },
+    {
+      "id": "jumpcloud-help",
+      "vendor": "JumpCloud",
+      "title": "Help Center | JumpCloud Documentation",
+      "url": "https://jumpcloud.com/support",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Help Center",
+      "kind": "link"
+    },
+    {
+      "id": "ping-status",
+      "vendor": "Ping Identity",
+      "title": "Ping Identity Status",
+      "url": "https://status.pingidentity.com/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Ping Identity Status",
+      "kind": "link"
+    },
+    {
+      "id": "ping-help",
+      "vendor": "Ping Identity",
+      "title": "Ping Identity Support",
+      "url": "https://support.pingidentity.com/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Ping Identity Support",
+      "kind": "link"
+    },
+    {
+      "id": "ping-learn",
+      "vendor": "Ping Identity",
+      "title": "Build with Ping Identity",
+      "url": "https://docs.pingidentity.com/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Build with Ping Identity",
+      "kind": "link"
+    },
+    {
+      "id": "1password-guide",
+      "vendor": "1Password",
+      "title": "Manage service accounts - 1Password Developer",
+      "url": "https://www.1password.dev/service-accounts/manage-service-accounts",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Manage service accounts",
+      "kind": "link"
+    },
+    {
+      "id": "1password-status",
+      "vendor": "1Password",
+      "title": "1Password Status",
+      "url": "https://status.1password.com/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "1Password Status",
+      "kind": "link"
+    },
+    {
+      "id": "1password-help",
+      "vendor": "1Password",
+      "title": "Help & Customer Support | 1Password",
+      "url": "https://support.1password.com/contact/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Help & Customer Support",
+      "kind": "link"
+    },
+    {
+      "id": "1password-learn",
+      "vendor": "1Password",
+      "title": "1Password Support",
+      "url": "https://support.1password.com/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "1Password Support",
+      "kind": "link"
+    },
+    {
+      "id": "cyberark-guide",
+      "vendor": "CyberArk",
+      "title": "Secrets Manager Default Authenticator",
+      "url": "https://docs.cyberark.com/secrets-manager-sh/latest/en/content/operations/services/default_authn.htm",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Secrets Manager Default Authenticator",
+      "kind": "link"
+    },
+    {
+      "id": "cyberark-learn",
+      "vendor": "CyberArk",
+      "title": "Docs Home",
+      "url": "https://docs.cyberark.com/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Docs Home",
+      "kind": "link"
+    },
+    {
+      "id": "vault-guide",
+      "vendor": "HashiCorp",
+      "title": "Production hardening | Vault | HashiCorp Developer",
+      "url": "https://developer.hashicorp.com/vault/docs/concepts/production-hardening",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Production hardening",
+      "kind": "link"
+    },
+    {
+      "id": "vault-status",
+      "vendor": "HashiCorp",
+      "title": "HashiCorp Services Status",
+      "url": "https://status.hashicorp.com/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "HashiCorp Services Status",
+      "kind": "link"
+    },
+    {
+      "id": "vault-help",
+      "vendor": "HashiCorp",
+      "title": "IBM Support (HashiCorp support)",
+      "url": "https://support.hashicorp.com/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "IBM Support",
+      "kind": "link"
+    },
+    {
+      "id": "vault-learn",
+      "vendor": "HashiCorp",
+      "title": "Vault product documentation | Vault | HashiCorp Developer",
+      "url": "https://developer.hashicorp.com/vault/docs",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Vault product documentation",
+      "kind": "link"
+    },
+    {
+      "id": "keeper-guide",
+      "vendor": "Keeper Security",
+      "title": "Device Management Commands | KeeperPAM and Secrets Manager | Keeper Documentation Portal",
+      "url": "https://docs.keeper.io/keeperpam/commander-cli/command-reference/device-management-commands",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Device Management Commands",
+      "kind": "link"
+    },
+    {
+      "id": "keeper-status",
+      "vendor": "Keeper Security",
+      "title": "Keeper Status Page Status",
+      "url": "https://statuspage.keeper.io/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Keeper Status Page Status",
+      "kind": "link"
+    },
+    {
+      "id": "keeper-help",
+      "vendor": "Keeper Security",
+      "title": "Contact Keeper Support | User Guides | Technical Support | Keeper Security",
+      "url": "https://www.keepersecurity.com/support.html",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Contact Keeper Support",
+      "kind": "link"
+    },
+    {
+      "id": "keeper-learn",
+      "vendor": "Keeper Security",
+      "title": "Keeper Documentation | Keeper Documentation Portal",
+      "url": "https://docs.keeper.io/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Keeper Documentation",
+      "kind": "link"
+    },
+    {
+      "id": "atlassian-guide",
+      "vendor": "Atlassian",
+      "title": "Manage API tokens for your Atlassian account | Atlassian Support",
+      "url": "https://support.atlassian.com/atlassian-account/docs/manage-api-tokens-for-your-atlassian-account/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Manage API tokens for your Atlassian account",
+      "kind": "link"
+    },
+    {
+      "id": "atlassian-news",
+      "vendor": "Atlassian",
+      "title": "Security Advisories & Bulletins | Atlassian",
+      "url": "https://www.atlassian.com/trust/security/advisories",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Security Advisories & Bulletins",
+      "kind": "link"
+    },
+    {
+      "id": "atlassian-status",
+      "vendor": "Atlassian",
+      "title": "Atlassian Status",
+      "url": "https://status.atlassian.com/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Atlassian Status",
+      "kind": "link"
+    },
+    {
+      "id": "atlassian-help",
+      "vendor": "Atlassian",
+      "title": "Atlassian Support",
+      "url": "https://support.atlassian.com/contact/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Atlassian Support",
+      "kind": "link"
+    },
+    {
+      "id": "atlassian-learn",
+      "vendor": "Atlassian",
+      "title": "Atlassian Support",
+      "url": "https://support.atlassian.com/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Atlassian Support",
+      "kind": "link"
+    },
+    {
+      "id": "box-guide",
+      "vendor": "Box",
+      "title": "Box is adding User Session Termination to our Box API – Box Support",
+      "url": "https://support.box.com/hc/en-us/articles/6024817730963-Box-is-adding-User-Session-Termination-to-our-Box-API",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Box is adding User Session Termination to our Box API",
+      "kind": "link"
+    },
+    {
+      "id": "box-status",
+      "vendor": "Box",
+      "title": "Box Status",
+      "url": "https://status.box.com/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Box Status",
+      "kind": "link"
+    },
+    {
+      "id": "box-help",
+      "vendor": "Box",
+      "title": "Box Support",
+      "url": "https://support.box.com/hc/en-us",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Box Support",
+      "kind": "link"
+    },
+    {
+      "id": "box-learn",
+      "vendor": "Box",
+      "title": "Home - Box Dev Docs",
+      "url": "https://developer.box.com/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Home",
+      "kind": "link"
+    },
+    {
+      "id": "dropbox-guide",
+      "vendor": "Dropbox",
+      "title": "How to suspend a Dropbox team member - Dropbox Help",
+      "url": "https://help.dropbox.com/security/suspend-member",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "How to suspend a Dropbox team member",
+      "kind": "link"
+    },
+    {
+      "id": "dropbox-status",
+      "vendor": "Dropbox",
+      "title": "Dropbox Status",
+      "url": "https://status.dropbox.com/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Dropbox Status",
+      "kind": "link"
+    },
+    {
+      "id": "dropbox-learn",
+      "vendor": "Dropbox",
+      "title": "Dropbox Help Center - How to use Dropbox - Dropbox Help",
+      "url": "https://help.dropbox.com/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Dropbox Help Center",
+      "kind": "link"
+    },
+    {
+      "id": "teams-guide",
+      "vendor": "Microsoft",
+      "title": "Revoke user access in an emergency in Microsoft Entra ID - Microsoft Entra ID | Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/users/users-revoke-access",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Revoke user access in an emergency in Microsoft Entra ID",
+      "kind": "link"
+    },
+    {
+      "id": "teams-news",
+      "vendor": "Microsoft",
+      "title": "Security Update Guide - Microsoft Security Response Center",
+      "url": "https://msrc.microsoft.com/update-guide",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Security Update Guide",
+      "kind": "link"
+    },
+    {
+      "id": "teams-status",
+      "vendor": "Microsoft",
+      "title": "Microsoft service health status",
+      "url": "https://status.cloud.microsoft/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Microsoft service health status",
+      "kind": "link"
+    },
+    {
+      "id": "teams-learn",
+      "vendor": "Microsoft",
+      "title": "Microsoft Teams admin documentation - Microsoft Teams | Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/microsoftteams/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Microsoft Teams admin documentation",
+      "kind": "link"
+    },
+    {
+      "id": "slack-guide",
+      "vendor": "Slack",
+      "title": "Reset all single sign-on sessions | Slack",
+      "url": "https://slack.com/help/articles/206924507-Reset-all-single-sign-on-sessions",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Reset all single sign-on sessions",
+      "kind": "link"
+    },
+    {
+      "id": "slack-status",
+      "vendor": "Slack",
+      "title": "Slack System Status",
+      "url": "https://slack-status.com/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Slack System Status",
+      "kind": "link"
+    },
+    {
+      "id": "slack-help",
+      "vendor": "Slack",
+      "title": "Contact Us | Slack",
+      "url": "https://slack.com/help/requests/new",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Contact Us",
+      "kind": "link"
+    },
+    {
+      "id": "slack-learn",
+      "vendor": "Slack",
+      "title": "Slack Help Center | Slack",
+      "url": "https://slack.com/help",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Slack Help Center",
+      "kind": "link"
+    },
+    {
+      "id": "zoom-guide",
+      "vendor": "Zoom",
+      "title": "Managing signed-in devices and sessions",
+      "url": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0077145",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Managing signed-in devices and sessions",
+      "kind": "link",
+      "verifiedWith": "rendered page"
+    },
+    {
+      "id": "zoom-news",
+      "vendor": "Zoom",
+      "title": "Zoom Security Bulletins | Zoom",
+      "url": "https://www.zoom.com/en/trust/security-bulletin/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Zoom Security Bulletins",
+      "kind": "link"
+    },
+    {
+      "id": "zoom-status",
+      "vendor": "Zoom",
+      "title": "Zoom Status",
+      "url": "https://www.zoomstatus.com/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Zoom Status",
+      "kind": "link"
+    },
+    {
+      "id": "hubspot-guide",
+      "vendor": "HubSpot",
+      "title": "Legacy private apps - HubSpot docs",
+      "url": "https://developers.hubspot.com/docs/apps/legacy-apps/private-apps/overview",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Legacy private apps",
+      "kind": "link"
+    },
+    {
+      "id": "hubspot-status",
+      "vendor": "HubSpot",
+      "title": "HubSpot Status",
+      "url": "https://status.hubspot.com/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "HubSpot Status",
+      "kind": "link"
+    },
+    {
+      "id": "hubspot-help",
+      "vendor": "HubSpot",
+      "title": "Help Center",
+      "url": "https://help.hubspot.com/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Help Center",
+      "kind": "link"
+    },
+    {
+      "id": "hubspot-learn",
+      "vendor": "HubSpot",
+      "title": "HubSpot Developer Documentation - HubSpot docs",
+      "url": "https://developers.hubspot.com/docs",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "HubSpot Developer Documentation",
+      "kind": "link"
+    },
+    {
+      "id": "salesforce-guide",
+      "vendor": "Salesforce",
+      "title": "Manage Current OAuth Connected App Sessions | Salesforce Help",
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.connected_app_manage_current_sessions.htm&type=5",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Manage Current OAuth Connected App Sessions",
+      "kind": "link",
+      "verifiedWith": "rendered page"
+    },
+    {
+      "id": "salesforce-status",
+      "vendor": "Salesforce",
+      "title": "Trust Status",
+      "url": "https://status.salesforce.com/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Trust Status",
+      "kind": "link"
+    },
+    {
+      "id": "salesforce-learn",
+      "vendor": "Salesforce",
+      "title": "Salesforce Help",
+      "url": "https://help.salesforce.com/s/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Salesforce Help",
+      "kind": "link"
+    },
+    {
+      "id": "servicenow-guide",
+      "vendor": "ServiceNow",
+      "title": "Managing user sessions • Brazil ServiceNow AI Platform Administration • Docs | ServiceNow",
+      "url": "https://www.servicenow.com/docs/r/platform-administration/user-administration/c_ManageUserSessions.html",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Managing user sessions • Brazil ServiceNow AI Platform Administration •",
+      "kind": "link",
+      "verifiedWith": "rendered page"
+    },
+    {
+      "id": "servicenow-learn",
+      "vendor": "ServiceNow",
+      "title": "Docs | ServiceNow",
+      "url": "https://www.servicenow.com/docs/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Docs",
+      "kind": "link"
+    },
+    {
+      "id": "stripe-guide",
+      "vendor": "Stripe",
+      "title": "Protecting against compromised API keys : Stripe: Help & Support",
+      "url": "https://support.stripe.com/questions/protecting-against-compromised-api-keys",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Protecting against compromised API keys",
+      "kind": "link"
+    },
+    {
+      "id": "stripe-status",
+      "vendor": "Stripe",
+      "title": "Stripe system status",
+      "url": "https://status.stripe.com/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Stripe system status",
+      "kind": "link"
+    },
+    {
+      "id": "stripe-learn",
+      "vendor": "Stripe",
+      "title": "Stripe DocumentationThe Stripe Docs logo",
+      "url": "https://docs.stripe.com/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Stripe DocumentationThe Stripe Docs logo",
+      "kind": "link"
+    },
+    {
+      "id": "workday-learn",
+      "vendor": "Workday",
+      "title": "Workday Documentation",
+      "url": "https://doc.workday.com/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Workday Documentation",
+      "kind": "link"
+    },
+    {
+      "id": "zendesk-guide",
+      "vendor": "Zendesk",
+      "title": "Managing API token access to the Zendesk API – Zendesk help",
+      "url": "https://support.zendesk.com/hc/en-us/articles/4408889192858-Managing-API-token-access-to-the-Zendesk-API",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Managing API token access to the Zendesk API – Zendesk",
+      "kind": "link"
+    },
+    {
+      "id": "zendesk-status",
+      "vendor": "Zendesk",
+      "title": "Zendesk Status",
+      "url": "https://status.zendesk.com/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Zendesk Status",
+      "kind": "link"
+    },
+    {
+      "id": "zendesk-learn",
+      "vendor": "Zendesk",
+      "title": "Zendesk help",
+      "url": "https://support.zendesk.com/hc/en-us",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Zendesk help",
+      "kind": "link"
+    },
+    {
+      "id": "databricks-guide",
+      "vendor": "Databricks",
+      "title": "Compromised credential protection | Databricks on AWS",
+      "url": "https://docs.databricks.com/aws/en/security/auth/compromised-credential-protection",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Compromised credential protection",
+      "kind": "link"
+    },
+    {
+      "id": "databricks-status",
+      "vendor": "Databricks",
+      "title": "AWS",
+      "url": "https://status.databricks.com/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "AWS",
+      "kind": "link"
+    },
+    {
+      "id": "databricks-learn",
+      "vendor": "Databricks",
+      "title": "Databricks documentation | Databricks on AWS",
+      "url": "https://docs.databricks.com/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Databricks documentation",
+      "kind": "link"
+    },
+    {
+      "id": "datadog-guide",
+      "vendor": "Datadog",
+      "title": "API and Application Keys",
+      "url": "https://docs.datadoghq.com/account_management/api-app-keys/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "API and Application Keys",
+      "kind": "link"
+    },
+    {
+      "id": "datadog-status",
+      "vendor": "Datadog",
+      "title": "Datadog US1 Status",
+      "url": "https://status.datadoghq.com/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Datadog US1 Status",
+      "kind": "link"
+    },
+    {
+      "id": "datadog-help",
+      "vendor": "Datadog",
+      "title": "DatadogDatadog Support | Help Centersecurity-platformrumcidashboardrumsecurity-platformcidashboardIc",
+      "url": "https://help.datadoghq.com/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "DatadogDatadog Support",
+      "kind": "link"
+    },
+    {
+      "id": "datadog-learn",
+      "vendor": "Datadog",
+      "title": "Datadog Docs",
+      "url": "https://docs.datadoghq.com/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Datadog Docs",
+      "kind": "link"
+    },
+    {
+      "id": "snowflake-guide",
+      "vendor": "Snowflake",
+      "title": "ALTER USER | Snowflake Documentation",
+      "url": "https://docs.snowflake.com/en/sql-reference/sql/alter-user",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "ALTER USER",
+      "kind": "link"
+    },
+    {
+      "id": "snowflake-status",
+      "vendor": "Snowflake",
+      "title": "Snowflake Status",
+      "url": "https://status.snowflake.com/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Snowflake Status",
+      "kind": "link"
+    },
+    {
+      "id": "snowflake-help",
+      "vendor": "Snowflake",
+      "title": "Contacting Snowflake Support | Snowflake Documentation",
+      "url": "https://docs.snowflake.com/en/user-guide/contacting-support",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Contacting Snowflake Support",
+      "kind": "link"
+    },
+    {
+      "id": "snowflake-learn",
+      "vendor": "Snowflake",
+      "title": "Snowflake Documentation",
+      "url": "https://docs.snowflake.com/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Snowflake Documentation",
+      "kind": "link"
+    },
+    {
+      "id": "splunk-guide",
+      "vendor": "Splunk",
+      "title": "Enable or disable token authentication | Splunk Cloud Platform (last updated 2026-06-26T17:15:14.912",
+      "url": "https://help.splunk.com/en/splunk-cloud-platform/administer/manage-users-and-security/10.5.2605/authenticate-into-the-splunk-platform-with-tokens/enable-or-disable-token-authentication",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Enable or disable token authentication",
+      "kind": "link"
+    },
+    {
+      "id": "splunk-news",
+      "vendor": "Splunk",
+      "title": "Splunk Vulnerability Disclosure",
+      "url": "https://advisory.splunk.com/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Splunk Vulnerability Disclosure",
+      "kind": "link"
+    },
+    {
+      "id": "splunk-learn",
+      "vendor": "Splunk",
+      "title": "Splunk Docs - Home",
+      "url": "https://help.splunk.com/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Splunk Docs",
+      "kind": "link"
+    },
+    {
+      "id": "crowdstrike-guide",
+      "vendor": "CrowdStrike",
+      "title": "OAuth2 | CrowdStrike Developer Center",
+      "url": "https://developer.crowdstrike.com/api-reference/collections/oauth2/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "OAuth2",
+      "kind": "link"
+    },
+    {
+      "id": "crowdstrike-learn",
+      "vendor": "CrowdStrike",
+      "title": "CrowdStrike Developer Center | CrowdStrike Developer Center",
+      "url": "https://developer.crowdstrike.com/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "CrowdStrike Developer Center",
+      "kind": "link"
+    },
+    {
+      "id": "jamf-status",
+      "vendor": "Jamf",
+      "title": "Jamf Status",
+      "url": "https://status.jamf.com/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Jamf Status",
+      "kind": "link"
+    },
+    {
+      "id": "jamf-help",
+      "vendor": "Jamf",
+      "title": "Jamf Support for MDM solutionsJamfJamfJamf",
+      "url": "https://www.jamf.com/support/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Jamf Support for MDM solutionsJamfJamfJamf",
+      "kind": "link"
+    },
+    {
+      "id": "jamf-learn",
+      "vendor": "Jamf",
+      "title": "Jamf Learning Hub",
+      "url": "https://learn.jamf.com/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Jamf Learning Hub",
+      "kind": "link"
+    },
+    {
+      "id": "intune-guide",
+      "vendor": "Microsoft",
+      "title": "Use Multi Admin Approval in Intune - Microsoft Intune | Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/intune/fundamentals/role-based-access-control/multi-admin-approval",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Use Multi Admin Approval in Intune",
+      "kind": "link"
+    },
+    {
+      "id": "intune-news",
+      "vendor": "Microsoft",
+      "title": "Security Update Guide - Microsoft Security Response Center",
+      "url": "https://msrc.microsoft.com/update-guide",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Security Update Guide",
+      "kind": "link"
+    },
+    {
+      "id": "intune-status",
+      "vendor": "Microsoft",
+      "title": "Microsoft service health status",
+      "url": "https://status.cloud.microsoft/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Microsoft service health status",
+      "kind": "link"
+    },
+    {
+      "id": "intune-learn",
+      "vendor": "Microsoft",
+      "title": "Microsoft Intune documentation - Microsoft Intune | Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/intune/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Microsoft Intune documentation",
+      "kind": "link"
+    },
+    {
+      "id": "paloalto-guide",
+      "vendor": "Palo Alto Networks",
+      "title": "Configure API Key Lifetime",
+      "url": "https://docs.paloaltonetworks.com/pan-os/10-2/pan-os-admin/firewall-administration/manage-firewall-administrators/configure-administrative-accounts-and-authentication/configure-api-key-lifetime",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Configure API Key Lifetime",
+      "kind": "link"
+    },
+    {
+      "id": "paloalto-news",
+      "vendor": "Palo Alto Networks",
+      "title": "Palo Alto Networks Security Advisories",
+      "url": "https://security.paloaltonetworks.com/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Palo Alto Networks Security Advisories",
+      "kind": "link"
+    },
+    {
+      "id": "paloalto-status",
+      "vendor": "Palo Alto Networks",
+      "title": "Palo Alto Networks Cloud Services Status",
+      "url": "https://status.paloaltonetworks.com/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Palo Alto Networks Cloud Services Status",
+      "kind": "link"
+    },
+    {
+      "id": "paloalto-help",
+      "vendor": "Palo Alto Networks",
+      "title": "Customer Support Portal- Palo Alto Networks",
+      "url": "https://support.paloaltonetworks.com/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Customer Support Portal- Palo Alto Networks",
+      "kind": "link"
+    },
+    {
+      "id": "paloalto-learn",
+      "vendor": "Palo Alto Networks",
+      "title": "Palo Alto Networks | TechDocs Home",
+      "url": "https://docs.paloaltonetworks.com/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Palo Alto Networks",
+      "kind": "link"
+    },
+    {
+      "id": "zscaler-status",
+      "vendor": "Zscaler",
+      "title": "Zscaler Trust",
+      "url": "https://trust.zscaler.com/",
+      "checked": "2026-12-24",
+      "appliesTo": "All editions unless the page says otherwise",
+      "phrase": "Zscaler Trust",
+      "kind": "link"
+    }
+  ]
+}

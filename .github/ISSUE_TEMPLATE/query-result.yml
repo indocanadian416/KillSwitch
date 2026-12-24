@@ -1,0 +1,24 @@
+name: Search test result
+description: You ran a KillSwitch log search against a test or lab workspace.
+labels: [query]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not include real incident data**: no real account names, key IDs, log extracts or tenant screenshots. Use made-up values such as jane@example.com.
+        Run searches in a lab or test workspace where possible. Do not paste results.
+  - type: input
+    id: platform
+    attributes: { label: "Platform and log source", placeholder: "e.g. Okta, Microsoft Sentinel" }
+    validations: { required: true }
+  - type: input
+    id: search
+    attributes: { label: "Search title", placeholder: "e.g. Is the log arriving?" }
+    validations: { required: true }
+  - type: dropdown
+    id: result
+    attributes: { label: "Result", options: ["Ran without errors and returned what I expected", "Ran but missed events", "Did not run (error)"] }
+    validations: { required: true }
+  - type: textarea
+    id: notes
+    attributes: { label: "Notes", description: "Error message, connector or parser version. No results or real names." }

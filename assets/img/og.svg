@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#0f172a"/>
+  <rect x="40" y="40" width="1120" height="550" rx="28" fill="#111827" stroke="#334155" stroke-width="3"/>
+  <g transform="translate(110 165)">
+    <rect width="190" height="300" rx="26" fill="#0f172a" stroke="#64748b" stroke-width="6"/>
+    <rect x="30" y="150" width="130" height="125" rx="16" fill="#dc2626"/>
+    <rect x="55" y="172" width="80" height="14" rx="5" fill="#fecaca"/>
+    <circle cx="95" cy="62" r="20" fill="#4ade80"/>
+  </g>
+  <text x="370" y="290" font-family="Barlow Semi Condensed, Arial Narrow, Arial, sans-serif" font-weight="700" font-size="118" fill="#f8fafc">KillSwitch</text>
+  <text x="372" y="370" font-family="Barlow Semi Condensed, Arial Narrow, Arial, sans-serif" font-weight="600" font-size="44" fill="#cbd5e1">Cut off a compromised account,</text>
+  <text x="372" y="424" font-family="Barlow Semi Condensed, Arial Narrow, Arial, sans-serif" font-weight="600" font-size="44" fill="#cbd5e1">and show your proof.</text>
+  <text x="372" y="500" font-family="Barlow Semi Condensed, Arial Narrow, Arial, sans-serif" font-weight="400" font-size="32" fill="#94a3b8">42 platforms · sourced from vendor pages · free</text>
+</svg>

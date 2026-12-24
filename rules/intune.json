@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "intune",
+  "name": "Microsoft Intune",
+  "vendor": "Microsoft",
+  "coverage": "links",
+  "vendorBox": {
+    "guide": "intune-guide",
+    "news": "intune-news",
+    "status": "intune-status",
+    "learn": "intune-learn"
+  },
+  "dependsNotes": [
+    {
+      "text": "Microsoft Intune sign-in is controlled by Microsoft Entra. Add \"Microsoft Entra and M365\" and clean it up first.",
+      "source": "ms-revoke-access"
+    }
+  ],
+  "steps": [],
+  "ways": [],
+  "clocks": [],
+  "mistakes": [],
+  "logs": {
+    "own": null,
+    "sentinel": false,
+    "logscale": false
+  },
+  "missing": "No recommended steps yet. We have not finished checking this vendor's official pages, so KillSwitch gives only the vendor's own links."
+}

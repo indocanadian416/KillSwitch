@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "id": "atlassian",
+  "name": "Atlassian (Jira and Confluence)",
+  "vendor": "Atlassian",
+  "coverage": "links",
+  "vendorBox": {
+    "guide": "atlassian-guide",
+    "news": "atlassian-news",
+    "status": "atlassian-status",
+    "help": "atlassian-help",
+    "learn": "atlassian-learn"
+  },
+  "dependsNotes": [],
+  "steps": [],
+  "ways": [],
+  "clocks": [],
+  "mistakes": [],
+  "logs": {
+    "own": null,
+    "sentinel": false,
+    "logscale": false
+  },
+  "missing": "No recommended steps yet. We have not finished checking this vendor's official pages, so KillSwitch gives only the vendor's own links."
+}

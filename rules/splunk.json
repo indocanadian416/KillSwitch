@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "splunk",
+  "name": "Splunk",
+  "vendor": "Splunk",
+  "coverage": "links",
+  "vendorBox": {
+    "guide": "splunk-guide",
+    "news": "splunk-news",
+    "learn": "splunk-learn"
+  },
+  "dependsNotes": [],
+  "steps": [],
+  "ways": [],
+  "clocks": [],
+  "mistakes": [],
+  "logs": {
+    "own": null,
+    "sentinel": false,
+    "logscale": false
+  },
+  "missing": "No recommended steps yet. We have not finished checking this vendor's official pages, so KillSwitch gives only the vendor's own links."
+}

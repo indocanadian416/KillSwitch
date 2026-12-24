@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "jamf",
+  "name": "Jamf Pro",
+  "vendor": "Jamf",
+  "coverage": "links",
+  "vendorBox": {
+    "status": "jamf-status",
+    "help": "jamf-help",
+    "learn": "jamf-learn"
+  },
+  "dependsNotes": [],
+  "steps": [],
+  "ways": [],
+  "clocks": [],
+  "mistakes": [],
+  "logs": {
+    "own": null,
+    "sentinel": false,
+    "logscale": false
+  },
+  "missing": "No recommended steps yet. We have not finished checking this vendor's official pages, so KillSwitch gives only the vendor's own links."
+}

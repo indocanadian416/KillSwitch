@@ -1,0 +1,257 @@
+{
+  "schema": 1,
+  "platforms": [
+    {
+      "id": "entra",
+      "name": "Microsoft Entra and M365",
+      "group": "Main",
+      "file": "entra.json"
+    },
+    {
+      "id": "okta",
+      "name": "Okta",
+      "group": "Main",
+      "file": "okta.json"
+    },
+    {
+      "id": "github",
+      "name": "GitHub",
+      "group": "Main",
+      "file": "github.json"
+    },
+    {
+      "id": "aws",
+      "name": "AWS",
+      "group": "Main",
+      "file": "aws.json"
+    },
+    {
+      "id": "google",
+      "name": "Google Workspace",
+      "group": "Main",
+      "file": "google.json"
+    },
+    {
+      "id": "cloudflare",
+      "name": "Cloudflare",
+      "group": "Cloud and hosting",
+      "file": "cloudflare.json"
+    },
+    {
+      "id": "gcp",
+      "name": "Google Cloud",
+      "group": "Cloud and hosting",
+      "file": "gcp.json"
+    },
+    {
+      "id": "azure",
+      "name": "Microsoft Azure",
+      "group": "Cloud and hosting",
+      "file": "azure.json"
+    },
+    {
+      "id": "netlify",
+      "name": "Netlify",
+      "group": "Cloud and hosting",
+      "file": "netlify.json"
+    },
+    {
+      "id": "vercel",
+      "name": "Vercel",
+      "group": "Cloud and hosting",
+      "file": "vercel.json"
+    },
+    {
+      "id": "bitbucket",
+      "name": "Bitbucket",
+      "group": "Code and packages",
+      "file": "bitbucket.json"
+    },
+    {
+      "id": "dockerhub",
+      "name": "Docker Hub",
+      "group": "Code and packages",
+      "file": "dockerhub.json"
+    },
+    {
+      "id": "gitlab",
+      "name": "GitLab",
+      "group": "Code and packages",
+      "file": "gitlab.json"
+    },
+    {
+      "id": "jfrog",
+      "name": "JFrog Artifactory",
+      "group": "Code and packages",
+      "file": "jfrog.json"
+    },
+    {
+      "id": "ad",
+      "name": "Active Directory (on-premises)",
+      "group": "Identity and directory",
+      "file": "ad.json"
+    },
+    {
+      "id": "jumpcloud",
+      "name": "JumpCloud",
+      "group": "Identity and directory",
+      "file": "jumpcloud.json"
+    },
+    {
+      "id": "ping",
+      "name": "Ping Identity",
+      "group": "Identity and directory",
+      "file": "ping.json"
+    },
+    {
+      "id": "1password",
+      "name": "1Password",
+      "group": "Secrets and password managers",
+      "file": "1password.json"
+    },
+    {
+      "id": "cyberark",
+      "name": "CyberArk",
+      "group": "Secrets and password managers",
+      "file": "cyberark.json"
+    },
+    {
+      "id": "vault",
+      "name": "HashiCorp Vault",
+      "group": "Secrets and password managers",
+      "file": "vault.json"
+    },
+    {
+      "id": "keeper",
+      "name": "Keeper",
+      "group": "Secrets and password managers",
+      "file": "keeper.json"
+    },
+    {
+      "id": "atlassian",
+      "name": "Atlassian (Jira and Confluence)",
+      "group": "Collaboration and files",
+      "file": "atlassian.json"
+    },
+    {
+      "id": "box",
+      "name": "Box",
+      "group": "Collaboration and files",
+      "file": "box.json"
+    },
+    {
+      "id": "dropbox",
+      "name": "Dropbox",
+      "group": "Collaboration and files",
+      "file": "dropbox.json"
+    },
+    {
+      "id": "teams",
+      "name": "Microsoft Teams",
+      "group": "Collaboration and files",
+      "file": "teams.json"
+    },
+    {
+      "id": "slack",
+      "name": "Slack",
+      "group": "Collaboration and files",
+      "file": "slack.json"
+    },
+    {
+      "id": "zoom",
+      "name": "Zoom",
+      "group": "Collaboration and files",
+      "file": "zoom.json"
+    },
+    {
+      "id": "hubspot",
+      "name": "HubSpot",
+      "group": "Business apps",
+      "file": "hubspot.json"
+    },
+    {
+      "id": "salesforce",
+      "name": "Salesforce",
+      "group": "Business apps",
+      "file": "salesforce.json"
+    },
+    {
+      "id": "servicenow",
+      "name": "ServiceNow",
+      "group": "Business apps",
+      "file": "servicenow.json"
+    },
+    {
+      "id": "stripe",
+      "name": "Stripe",
+      "group": "Business apps",
+      "file": "stripe.json"
+    },
+    {
+      "id": "workday",
+      "name": "Workday",
+      "group": "Business apps",
+      "file": "workday.json"
+    },
+    {
+      "id": "zendesk",
+      "name": "Zendesk",
+      "group": "Business apps",
+      "file": "zendesk.json"
+    },
+    {
+      "id": "databricks",
+      "name": "Databricks",
+      "group": "Data and monitoring",
+      "file": "databricks.json"
+    },
+    {
+      "id": "datadog",
+      "name": "Datadog",
+      "group": "Data and monitoring",
+      "file": "datadog.json"
+    },
+    {
+      "id": "snowflake",
+      "name": "Snowflake",
+      "group": "Data and monitoring",
+      "file": "snowflake.json"
+    },
+    {
+      "id": "splunk",
+      "name": "Splunk",
+      "group": "Data and monitoring",
+      "file": "splunk.json"
+    },
+    {
+      "id": "crowdstrike",
+      "name": "CrowdStrike Falcon",
+      "group": "Devices and security tools",
+      "file": "crowdstrike.json"
+    },
+    {
+      "id": "jamf",
+      "name": "Jamf Pro",
+      "group": "Devices and security tools",
+      "file": "jamf.json"
+    },
+    {
+      "id": "intune",
+      "name": "Microsoft Intune",
+      "group": "Devices and security tools",
+      "file": "intune.json"
+    },
+    {
+      "id": "paloalto",
+      "name": "Palo Alto Networks",
+      "group": "Devices and security tools",
+      "file": "paloalto.json"
+    },
+    {
+      "id": "zscaler",
+      "name": "Zscaler",
+      "group": "Devices and security tools",
+      "file": "zscaler.json"
+    }
+  ]
+}

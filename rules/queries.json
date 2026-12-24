@@ -1,0 +1,198 @@
+{
+  "schema": 1,
+  "freshnessMinutesNote": "The proof gate allows the newest log entry to be at most this many minutes before the end of the window. The number lives in assets/js/config.js.",
+  "platforms": {
+    "entra": {
+      "own": {
+        "name": "Microsoft Entra sign-in and audit logs",
+        "source": "ms-entra-signin-logs",
+        "alsoSource": "ms-entra-audit-logs",
+        "steps": [
+          "In the Microsoft Entra admin center, open the sign-in logs and the audit logs.",
+          "Filter by the account and by the time window shown below (UTC).",
+          "Look for sign-ins, token use or changes after your first step."
+        ],
+        "arrival": "Sort the sign-in log by date and note the time of the newest entry for any user."
+      },
+      "sentinel": {
+        "name": "Microsoft Sentinel (KQL)",
+        "source": "ms-table-signinlogs",
+        "alsoSources": [
+          "ms-table-noninteractive",
+          "ms-table-auditlogs"
+        ],
+        "requires": "Microsoft Entra ID data connector sending SigninLogs, AADNonInteractiveUserSignInLogs and AuditLogs.",
+        "arrival": {
+          "title": "Is the log arriving?",
+          "query": "union SigninLogs, AADNonInteractiveUserSignInLogs, AuditLogs\n| summarize NewestEntry = max(TimeGenerated) by Type",
+          "tested": false
+        },
+        "checks": [
+          {
+            "title": "Interactive sign-ins",
+            "query": "SigninLogs\n| where TimeGenerated between (datetime({start}) .. datetime({end}))\n| where UserPrincipalName =~ \"{account}\"\n| project TimeGenerated, UserPrincipalName, AppDisplayName, IPAddress, ResultType\n| order by TimeGenerated desc",
+            "tested": false
+          },
+          {
+            "title": "Non-interactive sign-ins (token use)",
+            "query": "AADNonInteractiveUserSignInLogs\n| where TimeGenerated between (datetime({start}) .. datetime({end}))\n| where UserPrincipalName =~ \"{account}\"\n| project TimeGenerated, UserPrincipalName, AppDisplayName, IPAddress, ResultType\n| order by TimeGenerated desc",
+            "tested": false
+          },
+          {
+            "title": "Directory changes by or to the account",
+            "query": "AuditLogs\n| where TimeGenerated between (datetime({start}) .. datetime({end}))\n| where tostring(InitiatedBy) has \"{account}\" or tostring(TargetResources) has \"{account}\"\n| project TimeGenerated, OperationName, Result, InitiatedBy, TargetResources\n| order by TimeGenerated desc",
+            "tested": false
+          },
+          {
+            "title": "Changes that mention the app or key ID",
+            "query": "AuditLogs\n| where TimeGenerated between (datetime({start}) .. datetime({end}))\n| where tostring(TargetResources) has \"{keyId}\"\n| project TimeGenerated, OperationName, Result, InitiatedBy, TargetResources\n| order by TimeGenerated desc",
+            "tested": false,
+            "needsKeyId": true
+          }
+        ]
+      }
+    },
+    "okta": {
+      "own": {
+        "name": "Okta System Log",
+        "source": "okta-system-log",
+        "steps": [
+          "In the Okta Admin Console, open the System Log.",
+          "Search for the account and set the time window shown below (UTC).",
+          "Look for sign-ins, session or token events, and admin changes after your first step."
+        ],
+        "arrival": "Note the time of the newest System Log entry for any user."
+      },
+      "sentinel": {
+        "name": "Microsoft Sentinel (KQL)",
+        "source": "ms-sentinel-connectors",
+        "requires": "The Okta Single Sign-On solution from the Microsoft Sentinel Content Hub (Codeless Connector Framework), which writes to the OktaSSO table. Column names were not confirmed, so these searches use free-text search.",
+        "arrival": {
+          "title": "Is the log arriving?",
+          "query": "OktaSSO\n| summarize NewestEntry = max(TimeGenerated)",
+          "tested": false
+        },
+        "checks": [
+          {
+            "title": "Any Okta event mentioning the account",
+            "query": "OktaSSO\n| where TimeGenerated between (datetime({start}) .. datetime({end}))\n| search \"{account}\"\n| order by TimeGenerated desc",
+            "tested": false
+          },
+          {
+            "title": "Any Okta event mentioning the token or app ID",
+            "query": "OktaSSO\n| where TimeGenerated between (datetime({start}) .. datetime({end}))\n| search \"{keyId}\"\n| order by TimeGenerated desc",
+            "tested": false,
+            "needsKeyId": true
+          }
+        ]
+      }
+    },
+    "github": {
+      "own": {
+        "name": "GitHub security log and organisation audit log",
+        "source": "gh-org-audit-log",
+        "alsoSource": "gh-security-log",
+        "steps": [
+          "Open the account's security log, and the organisation audit log if you are an owner.",
+          "Filter to the time window shown below (UTC) and the account.",
+          "Look for sign-ins, new tokens or keys, app authorisations and repository changes after your first step."
+        ],
+        "arrival": "Note the time of the newest audit log entry."
+      },
+      "sentinel": {
+        "name": "Microsoft Sentinel (KQL)",
+        "source": "ms-sentinel-connectors",
+        "requires": "The GitHub Enterprise Audit Log connector (Codeless Connector Framework) from the Microsoft Sentinel Content Hub, which writes to the GitHubAuditLogsV2_CL table. Column names were not confirmed, so these searches use free-text search.",
+        "arrival": {
+          "title": "Is the log arriving?",
+          "query": "GitHubAuditLogsV2_CL\n| summarize NewestEntry = max(TimeGenerated)",
+          "tested": false
+        },
+        "checks": [
+          {
+            "title": "Any GitHub audit event mentioning the account",
+            "query": "GitHubAuditLogsV2_CL\n| where TimeGenerated between (datetime({start}) .. datetime({end}))\n| search \"{account}\"\n| order by TimeGenerated desc",
+            "tested": false
+          },
+          {
+            "title": "Any GitHub audit event mentioning the token or app ID",
+            "query": "GitHubAuditLogsV2_CL\n| where TimeGenerated between (datetime({start}) .. datetime({end}))\n| search \"{keyId}\"\n| order by TimeGenerated desc",
+            "tested": false,
+            "needsKeyId": true
+          }
+        ]
+      }
+    },
+    "aws": {
+      "own": {
+        "name": "AWS CloudTrail",
+        "source": "aws-cloudtrail-history",
+        "steps": [
+          "In the CloudTrail console, open Event history (or your trail's storage).",
+          "Filter by user name or access key and the time window shown below (UTC).",
+          "Look for API calls, console sign-ins and role assumptions after your first step."
+        ],
+        "arrival": "Note the time of the newest CloudTrail event in the Region you check."
+      },
+      "sentinel": {
+        "name": "Microsoft Sentinel (KQL)",
+        "source": "ms-table-awscloudtrail",
+        "requires": "The Amazon Web Services connector sending CloudTrail to the AWSCloudTrail table.",
+        "arrival": {
+          "title": "Is the log arriving?",
+          "query": "AWSCloudTrail\n| summarize NewestEntry = max(TimeGenerated)",
+          "tested": false
+        },
+        "checks": [
+          {
+            "title": "Activity by the user",
+            "query": "AWSCloudTrail\n| where TimeGenerated between (datetime({start}) .. datetime({end}))\n| where UserIdentityArn has \"{account}\" or UserIdentityUserName =~ \"{account}\"\n| project TimeGenerated, EventSource, EventName, SourceIpAddress, ErrorCode, UserIdentityArn\n| order by TimeGenerated desc",
+            "tested": false
+          },
+          {
+            "title": "Activity with the access key",
+            "query": "AWSCloudTrail\n| where TimeGenerated between (datetime({start}) .. datetime({end}))\n| where UserIdentityAccessKeyId == \"{keyId}\"\n| project TimeGenerated, EventSource, EventName, SourceIpAddress, ErrorCode, UserIdentityArn\n| order by TimeGenerated desc",
+            "tested": false,
+            "needsKeyId": true
+          }
+        ]
+      }
+    },
+    "google": {
+      "own": {
+        "name": "Google Admin console user log events",
+        "source": "gw-user-log-events",
+        "steps": [
+          "In the Google Admin console, open User log events and OAuth log events.",
+          "Filter by the user and the time window shown below (UTC).",
+          "Look for sign-ins, password or 2-Step Verification changes and app access after your first step."
+        ],
+        "arrival": "Note the time of the newest user log event."
+      },
+      "sentinel": {
+        "name": "Microsoft Sentinel (KQL)",
+        "source": "ms-sentinel-connectors",
+        "requires": "The Google Workspace Activities solution from the Microsoft Sentinel Content Hub (Codeless Connector Framework), which writes to the GoogleWorkspaceReports table. Column names were not confirmed, so these searches use free-text search.",
+        "arrival": {
+          "title": "Is the log arriving?",
+          "query": "GoogleWorkspaceReports\n| summarize NewestEntry = max(TimeGenerated)",
+          "tested": false
+        },
+        "checks": [
+          {
+            "title": "Any Google Workspace event mentioning the account",
+            "query": "GoogleWorkspaceReports\n| where TimeGenerated between (datetime({start}) .. datetime({end}))\n| search \"{account}\"\n| order by TimeGenerated desc",
+            "tested": false
+          },
+          {
+            "title": "Any Google Workspace event mentioning the app ID",
+            "query": "GoogleWorkspaceReports\n| where TimeGenerated between (datetime({start}) .. datetime({end}))\n| search \"{keyId}\"\n| order by TimeGenerated desc",
+            "tested": false,
+            "needsKeyId": true
+          }
+        ]
+      }
+    }
+  },
+  "logscaleNote": "We could not open CrowdStrike's Falcon LogScale documentation, so KillSwitch gives no LogScale searches and no tag or parser names. If you use LogScale or Next-Gen SIEM, search your data for the account and window yourself and record what you checked."
+}

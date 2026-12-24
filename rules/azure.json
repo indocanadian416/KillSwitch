@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "azure",
+  "name": "Microsoft Azure",
+  "vendor": "Microsoft",
+  "coverage": "links",
+  "vendorBox": {
+    "guide": "azure-guide",
+    "news": "azure-news",
+    "status": "azure-status",
+    "help": "azure-help",
+    "learn": "azure-learn"
+  },
+  "dependsNotes": [
+    {
+      "text": "Azure sign-in uses Microsoft Entra. Add \"Microsoft Entra and M365\" for the account itself; Azure resources need their own checks.",
+      "source": "ms-revoke-access"
+    }
+  ],
+  "steps": [],
+  "ways": [],
+  "clocks": [],
+  "mistakes": [],
+  "logs": {
+    "own": null,
+    "sentinel": false,
+    "logscale": false
+  },
+  "missing": "No recommended steps yet. We have not finished checking this vendor's official pages, so KillSwitch gives only the vendor's own links."
+}

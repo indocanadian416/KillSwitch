@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "id": "dockerhub",
+  "name": "Docker Hub",
+  "vendor": "Docker",
+  "coverage": "links",
+  "vendorBox": {
+    "guide": "dockerhub-guide",
+    "news": "dockerhub-news",
+    "status": "dockerhub-status",
+    "help": "dockerhub-help",
+    "learn": "dockerhub-learn"
+  },
+  "dependsNotes": [],
+  "steps": [],
+  "ways": [],
+  "clocks": [],
+  "mistakes": [],
+  "logs": {
+    "own": null,
+    "sentinel": false,
+    "logscale": false
+  },
+  "missing": "No recommended steps yet. We have not finished checking this vendor's official pages, so KillSwitch gives only the vendor's own links."
+}

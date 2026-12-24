@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "stripe",
+  "name": "Stripe",
+  "vendor": "Stripe",
+  "coverage": "links",
+  "vendorBox": {
+    "guide": "stripe-guide",
+    "status": "stripe-status",
+    "learn": "stripe-learn"
+  },
+  "dependsNotes": [],
+  "steps": [],
+  "ways": [],
+  "clocks": [],
+  "mistakes": [],
+  "logs": {
+    "own": null,
+    "sentinel": false,
+    "logscale": false
+  },
+  "missing": "No recommended steps yet. We have not finished checking this vendor's official pages, so KillSwitch gives only the vendor's own links."
+}

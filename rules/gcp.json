@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "id": "gcp",
+  "name": "Google Cloud",
+  "vendor": "Google Cloud",
+  "coverage": "links",
+  "vendorBox": {
+    "guide": "gcp-guide",
+    "news": "gcp-news",
+    "status": "gcp-status",
+    "help": "gcp-help",
+    "learn": "gcp-learn"
+  },
+  "dependsNotes": [],
+  "steps": [],
+  "ways": [],
+  "clocks": [],
+  "mistakes": [],
+  "logs": {
+    "own": null,
+    "sentinel": false,
+    "logscale": false
+  },
+  "missing": "No recommended steps yet. We have not finished checking this vendor's official pages, so KillSwitch gives only the vendor's own links."
+}

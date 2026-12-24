@@ -1,0 +1,16 @@
+name: New platform or playbook
+description: Ask for a new platform, or for a playbook for a platform that has vendor links only.
+labels: [platform]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not include real incident data**: no real account names, key IDs, log extracts or tenant screenshots. Use made-up values such as jane@example.com.
+  - type: input
+    id: platform
+    attributes: { label: "Platform" }
+    validations: { required: true }
+  - type: textarea
+    id: links
+    attributes: { label: "Official vendor pages about ending sessions, revoking tokens or responding to a compromise", description: "One link per line. Official vendor domains only." }
+    validations: { required: true }

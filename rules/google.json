@@ -1,0 +1,248 @@
+{
+  "schema": 1,
+  "id": "google",
+  "name": "Google Workspace",
+  "vendor": "Google",
+  "coverage": "full",
+  "vendorBox": {
+    "guide": "gw-identify-secure",
+    "status": "gw-status",
+    "help": "gw-contact"
+  },
+  "dependsNotes": [
+    {
+      "text": "If you use a third-party identity provider for single sign-on, Google says its session may still allow access after the Google sign-in cookies are reset. End the SSO session first.",
+      "source": "gw-user-security"
+    }
+  ],
+  "steps": [
+    {
+      "id": "end-sso",
+      "group": "people",
+      "title": "If you use single sign-on: end the session at your identity provider",
+      "where": "In your identity provider, for example Okta or Microsoft Entra.",
+      "source": "gw-user-security"
+    },
+    {
+      "id": "suspend",
+      "group": "people",
+      "title": "Suspend the account while you investigate",
+      "where": "Google Admin console: Directory > Users > the user > Suspend.",
+      "source": "gw-identify-secure",
+      "see": [
+        "gw-schools-checklist"
+      ],
+      "detail": "Two Google pages disagree on whether suspending revokes stored OAuth tokens. We follow the cautious one: revoke OAuth tokens as a separate step.",
+      "warning": "The person cannot use Google Workspace while suspended."
+    },
+    {
+      "id": "reset-password",
+      "group": "people",
+      "title": "Reset the password",
+      "where": "Google Admin console: Directory > Users > the user > Reset password.",
+      "source": "gw-reset-password"
+    },
+    {
+      "id": "reset-cookies",
+      "group": "people",
+      "title": "Reset sign-in cookies",
+      "where": "Google Admin console: the user > Security > Sign-in cookies > Reset.",
+      "source": "gw-user-security"
+    },
+    {
+      "id": "revoke-oauth",
+      "group": "nonhuman",
+      "title": "Revoke OAuth tokens for connected apps",
+      "where": "Google Admin console: the user > Security > Connected applications > Revoke.",
+      "source": "gw-identify-secure"
+    },
+    {
+      "id": "app-passwords",
+      "group": "people",
+      "title": "Remove app passwords",
+      "where": "Google Admin console: the user > Security > App passwords > Revoke.",
+      "source": "gw-user-security"
+    },
+    {
+      "id": "recovery-2sv",
+      "group": "people",
+      "title": "Remove recovery phone numbers, recovery emails and 2-Step Verification methods you do not recognise",
+      "where": "Google Admin console: the user > Security, and the user's recovery information.",
+      "source": "gw-schools-checklist"
+    },
+    {
+      "id": "gmail-persistence",
+      "group": "people",
+      "title": "Remove Gmail delegates, filters, forwarding addresses and Send-As aliases you do not recognise",
+      "where": "Gmail settings for the user, or the Gmail API.",
+      "source": "gw-schools-checklist"
+    },
+    {
+      "id": "apps-script",
+      "group": "nonhuman",
+      "title": "Review Apps Script projects and their access",
+      "where": "The user's Apps Script projects and Connected applications.",
+      "source": "gw-oauth-revocation",
+      "detail": "Google says password changes do not revoke tokens for apps built on Apps Script."
+    }
+  ],
+  "ways": [
+    {
+      "id": "sso",
+      "group": "people",
+      "title": "Your single sign-on provider's session (if you use one)",
+      "requires": [
+        [
+          "end-sso"
+        ]
+      ],
+      "source": "gw-user-security",
+      "detail": "If you do not use a third-party identity provider, turn on this switch and note that in the handover."
+    },
+    {
+      "id": "password",
+      "group": "people",
+      "title": "Password sign-in",
+      "requires": [
+        [
+          "reset-password"
+        ]
+      ],
+      "source": "gw-reset-password"
+    },
+    {
+      "id": "google-sessions",
+      "group": "people",
+      "title": "Signed-in Google sessions and Gmail",
+      "requires": [
+        [
+          "reset-cookies",
+          "suspend"
+        ],
+        [
+          "reset-password"
+        ]
+      ],
+      "source": "gw-user-security",
+      "clocks": [
+        "gmail-signout",
+        "imap-token"
+      ],
+      "order": [
+        {
+          "first": [
+            "end-sso"
+          ],
+          "then": "reset-cookies",
+          "why": "Google says that with a third-party identity provider, its SSO session can sign the person straight back in. End the SSO session first, then reset the cookies again. Ignore this if you do not use SSO.",
+          "onlyIfDone": true
+        }
+      ]
+    },
+    {
+      "id": "oauth-apps",
+      "group": "nonhuman",
+      "title": "OAuth tokens held by connected apps",
+      "requires": [
+        [
+          "revoke-oauth"
+        ]
+      ],
+      "source": "gw-schools-checklist"
+    },
+    {
+      "id": "app-passwords",
+      "group": "people",
+      "title": "App passwords",
+      "requires": [
+        [
+          "app-passwords"
+        ]
+      ],
+      "source": "gw-user-security"
+    },
+    {
+      "id": "recovery",
+      "group": "people",
+      "title": "Recovery options and 2-Step Verification methods",
+      "requires": [
+        [
+          "recovery-2sv"
+        ]
+      ],
+      "source": "gw-schools-checklist"
+    },
+    {
+      "id": "gmail",
+      "group": "people",
+      "title": "Gmail delegates, filters, forwarding and aliases",
+      "requires": [
+        [
+          "gmail-persistence"
+        ]
+      ],
+      "source": "gw-schools-checklist"
+    },
+    {
+      "id": "apps-script",
+      "group": "nonhuman",
+      "title": "Apps Script projects with access",
+      "requires": [
+        [
+          "apps-script"
+        ]
+      ],
+      "source": "gw-oauth-revocation"
+    }
+  ],
+  "clocks": [
+    {
+      "id": "gmail-signout",
+      "title": "Current Gmail sessions signing out",
+      "minutes": 60,
+      "startsWith": "reset-cookies",
+      "default": true,
+      "source": "gw-user-security",
+      "note": "Google says it can take up to an hour to sign the user out of current Gmail sessions after a cookie reset, and other apps can vary."
+    },
+    {
+      "id": "imap-token",
+      "title": "Mail apps using IMAP with OAuth",
+      "minutes": 60,
+      "startsWith": "reset-password",
+      "default": true,
+      "source": "gw-oauth-revocation",
+      "note": "Google says IMAP sessions that use OAuth are not affected by a password change but are limited by the access token, usually 1 hour."
+    }
+  ],
+  "mistakes": [
+    {
+      "text": "A password change does not revoke Gmail delegates, Apps Script tokens, non-mail OAuth access or app passwords.",
+      "source": "gw-schools-checklist"
+    },
+    {
+      "text": "With a third-party identity provider, end the SSO session before resetting Google sign-in cookies.",
+      "source": "gw-user-security"
+    },
+    {
+      "text": "Do not rely on suspension to revoke stored OAuth tokens. Google's pages disagree, so revoke them yourself.",
+      "source": "gw-schools-checklist"
+    },
+    {
+      "text": "Current Gmail sessions can take up to an hour to sign out after a cookie reset.",
+      "source": "gw-user-security"
+    },
+    {
+      "text": "If the password was changed from an Android device, that device's sync token is not revoked.",
+      "source": "gw-oauth-revocation"
+    }
+  ],
+  "logs": {
+    "own": {
+      "name": "Google Admin console user log events",
+      "source": "gw-user-log-events"
+    },
+    "sentinel": true,
+    "logscale": false
+  }
+}

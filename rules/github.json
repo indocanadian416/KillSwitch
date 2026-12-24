@@ -1,0 +1,241 @@
+{
+  "schema": 1,
+  "id": "github",
+  "name": "GitHub",
+  "vendor": "GitHub",
+  "coverage": "full",
+  "vendorBox": {
+    "guide": "gh-preventing",
+    "status": "gh-status",
+    "help": "gh-support",
+    "learn": "gh-docs"
+  },
+  "dependsNotes": [
+    {
+      "text": "If your organisation signs in to GitHub through single sign-on, also clean up the identity provider. Enterprise owners can revoke SSO authorisations for a user.",
+      "source": "gh-token-expiration"
+    }
+  ],
+  "steps": [
+    {
+      "id": "change-password",
+      "group": "people",
+      "title": "Change the password",
+      "where": "GitHub: Settings > Password and authentication.",
+      "source": "gh-preventing"
+    },
+    {
+      "id": "revoke-sessions",
+      "group": "people",
+      "title": "Revoke web and GitHub Mobile sessions you do not recognise",
+      "where": "GitHub: Settings > Sessions > Revoke session.",
+      "source": "gh-sessions"
+    },
+    {
+      "id": "verify-emails",
+      "group": "people",
+      "title": "Check every email address on the account",
+      "where": "GitHub: Settings > Emails. Remove addresses you do not recognise.",
+      "source": "gh-preventing",
+      "detail": "GitHub warns that an email address added by an attacker could let them force a password reset."
+    },
+    {
+      "id": "ssh-keys",
+      "group": "people",
+      "title": "Remove SSH keys you do not recognise",
+      "where": "GitHub: Settings > SSH and GPG keys.",
+      "source": "gh-ssh-keys"
+    },
+    {
+      "id": "delete-pats",
+      "group": "people",
+      "title": "Delete personal access tokens",
+      "where": "GitHub: Settings > Developer settings > Personal access tokens > Delete.",
+      "source": "gh-pats",
+      "warning": "Scripts and pipelines that use these tokens stop working. GitHub says deleting a token used to create a deploy key also deletes that key."
+    },
+    {
+      "id": "revoke-app-auth",
+      "group": "nonhuman",
+      "title": "Revoke OAuth app and GitHub App authorisations you do not recognise",
+      "where": "GitHub: Settings > Applications > Authorized OAuth Apps and Authorized GitHub Apps.",
+      "source": "gh-oauth-apps",
+      "see": [
+        "gh-token-expiration"
+      ],
+      "detail": "GitHub says revoking an authorisation revokes every token linked to it."
+    },
+    {
+      "id": "deploy-keys",
+      "group": "nonhuman",
+      "title": "Remove deploy keys you did not create",
+      "where": "Each repository: Settings > Deploy keys.",
+      "source": "gh-deploy-keys"
+    },
+    {
+      "id": "webhooks",
+      "group": "nonhuman",
+      "title": "Review repository webhooks",
+      "where": "Each repository: Settings > Webhooks.",
+      "source": "gh-preventing"
+    },
+    {
+      "id": "collaborators",
+      "group": "nonhuman",
+      "title": "Review collaborators on each repository",
+      "where": "Each repository: Settings > Collaborators.",
+      "source": "gh-preventing"
+    },
+    {
+      "id": "org-pats",
+      "group": "nonhuman",
+      "title": "Organisation owners: revoke the user's tokens that can reach the organisation",
+      "where": "Organisation settings > Personal access tokens.",
+      "source": "gh-org-pats",
+      "detail": "GitHub says SSH keys created by a revoked fine-grained token keep working. Check SSH keys as well."
+    }
+  ],
+  "ways": [
+    {
+      "id": "password",
+      "group": "people",
+      "title": "Password sign-in",
+      "requires": [
+        [
+          "change-password"
+        ]
+      ],
+      "source": "gh-preventing"
+    },
+    {
+      "id": "web-sessions",
+      "group": "people",
+      "title": "Web and mobile sessions",
+      "requires": [
+        [
+          "revoke-sessions"
+        ]
+      ],
+      "source": "gh-sessions"
+    },
+    {
+      "id": "email",
+      "group": "people",
+      "title": "An attacker email address on the account",
+      "requires": [
+        [
+          "verify-emails"
+        ]
+      ],
+      "source": "gh-preventing"
+    },
+    {
+      "id": "ssh-keys",
+      "group": "people",
+      "title": "SSH keys",
+      "requires": [
+        [
+          "ssh-keys"
+        ]
+      ],
+      "source": "gh-ssh-keys"
+    },
+    {
+      "id": "pats",
+      "group": "people",
+      "title": "Personal access tokens",
+      "requires": [
+        [
+          "delete-pats"
+        ]
+      ],
+      "source": "gh-pats"
+    },
+    {
+      "id": "app-auth",
+      "group": "nonhuman",
+      "title": "Authorised OAuth apps and GitHub Apps",
+      "requires": [
+        [
+          "revoke-app-auth"
+        ]
+      ],
+      "source": "gh-token-expiration"
+    },
+    {
+      "id": "deploy-keys",
+      "group": "nonhuman",
+      "title": "Deploy keys",
+      "requires": [
+        [
+          "deploy-keys"
+        ]
+      ],
+      "source": "gh-deploy-keys"
+    },
+    {
+      "id": "webhooks",
+      "group": "nonhuman",
+      "title": "Webhooks that can intercept pushes",
+      "requires": [
+        [
+          "webhooks"
+        ]
+      ],
+      "source": "gh-preventing"
+    },
+    {
+      "id": "collaborators",
+      "group": "nonhuman",
+      "title": "Collaborators added to repositories",
+      "requires": [
+        [
+          "collaborators"
+        ]
+      ],
+      "source": "gh-preventing"
+    },
+    {
+      "id": "org-pats",
+      "group": "nonhuman",
+      "title": "Tokens with access to the organisation",
+      "requires": [
+        [
+          "org-pats"
+        ]
+      ],
+      "source": "gh-org-pats"
+    }
+  ],
+  "clocks": [],
+  "mistakes": [
+    {
+      "text": "Revoking SSO authorisations removes access to SSO-protected resources but does not delete the credentials themselves.",
+      "source": "gh-revoking-credentials"
+    },
+    {
+      "text": "An email address the attacker added can be used to force a password reset. Check every address.",
+      "source": "gh-preventing"
+    },
+    {
+      "text": "Changing the default branch to a trusted commit does not remove untrusted commits or restore other branches.",
+      "source": "gh-preventing"
+    },
+    {
+      "text": "Bulk-deleting keys and tokens breaks scripts and pipelines that use them. Plan the replacements.",
+      "source": "gh-revoking-credentials"
+    },
+    {
+      "text": "GitHub App user tokens last eight hours by default, and some apps use tokens that never expire. Revoke the authorisation.",
+      "source": "gh-token-expiration"
+    }
+  ],
+  "logs": {
+    "own": {
+      "name": "GitHub security log and organisation audit log",
+      "source": "gh-org-audit-log"
+    },
+    "sentinel": true,
+    "logscale": false
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "id": "vault",
+  "name": "HashiCorp Vault",
+  "vendor": "HashiCorp",
+  "coverage": "links",
+  "vendorBox": {
+    "guide": "vault-guide",
+    "status": "vault-status",
+    "help": "vault-help",
+    "learn": "vault-learn"
+  },
+  "dependsNotes": [],
+  "steps": [],
+  "ways": [],
+  "clocks": [],
+  "mistakes": [],
+  "logs": {
+    "own": null,
+    "sentinel": false,
+    "logscale": false
+  },
+  "missing": "No recommended steps yet. We have not finished checking this vendor's official pages, so KillSwitch gives only the vendor's own links."
+}

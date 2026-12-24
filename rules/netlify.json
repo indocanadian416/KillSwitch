@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "id": "netlify",
+  "name": "Netlify",
+  "vendor": "Netlify",
+  "coverage": "links",
+  "vendorBox": {
+    "guide": "netlify-guide",
+    "status": "netlify-status",
+    "help": "netlify-help",
+    "learn": "netlify-learn"
+  },
+  "dependsNotes": [],
+  "steps": [],
+  "ways": [],
+  "clocks": [],
+  "mistakes": [],
+  "logs": {
+    "own": null,
+    "sentinel": false,
+    "logscale": false
+  },
+  "missing": "No recommended steps yet. We have not finished checking this vendor's official pages, so KillSwitch gives only the vendor's own links."
+}

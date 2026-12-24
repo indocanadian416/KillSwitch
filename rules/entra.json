@@ -1,0 +1,291 @@
+{
+  "schema": 1,
+  "id": "entra",
+  "name": "Microsoft Entra and M365",
+  "vendor": "Microsoft",
+  "coverage": "full",
+  "vendorBox": {
+    "guide": "ms-revoke-access",
+    "news": "ms-msrc",
+    "status": "ms-status",
+    "help": "ms-entra-support",
+    "learn": "ms-entra-docs"
+  },
+  "dependsNotes": [
+    {
+      "text": "Microsoft Teams and Microsoft Intune sign-in is controlled by Microsoft Entra. Clean up Entra first, then check those platforms.",
+      "source": "ms-revoke-access"
+    },
+    {
+      "text": "Apps that use Entra for single sign-on can keep their own session after Entra is cleaned up. Microsoft says Entra cannot end a session that an app issued itself.",
+      "source": "ms-revoke-access"
+    }
+  ],
+  "steps": [
+    {
+      "id": "disable-account",
+      "group": "people",
+      "title": "Block sign-in for the account",
+      "where": "Microsoft Entra admin center: Entra ID > Users > All users > the user > Account status > Edit, then clear \"Account enabled\".",
+      "source": "ms-revoke-access",
+      "warning": "This locks the person out of every app that signs in with Entra until you turn the account back on."
+    },
+    {
+      "id": "reset-password",
+      "group": "people",
+      "title": "Reset the password",
+      "where": "Microsoft Entra admin center: the user > Reset password. In a hybrid setup, Microsoft recommends also resetting the password twice in on-premises Active Directory.",
+      "source": "ms-revoke-access",
+      "see": [
+        "ms-compromised-mailbox"
+      ],
+      "detail": "Microsoft advises against sending the new password by email, because the attacker may be reading the mailbox."
+    },
+    {
+      "id": "revoke-sessions",
+      "group": "people",
+      "title": "Revoke sessions (refresh tokens)",
+      "where": "Microsoft Entra admin center: the user > Overview > Revoke sessions. PowerShell: Revoke-MgUserSignInSession.",
+      "source": "ms-revoke-access",
+      "see": [
+        "ms-cae"
+      ],
+      "detail": "Microsoft says apps that support continuous access evaluation, such as Exchange Online, SharePoint and Teams, act on critical events like disabling an account or resetting a password in near real time."
+    },
+    {
+      "id": "reregister-mfa",
+      "group": "people",
+      "title": "Require MFA to be registered again",
+      "where": "Microsoft Entra admin center: the user > Authentication methods > Require re-register MFA. Remove any method you do not recognise.",
+      "source": "ms-mfa-methods",
+      "warning": "According to Microsoft, this removes the person's phone numbers, Authenticator apps and software OATH tokens, and turns off hardware OATH tokens."
+    },
+    {
+      "id": "disable-devices",
+      "group": "people",
+      "title": "Disable the user's registered devices",
+      "where": "PowerShell: Get-MgUserRegisteredDevice, then Update-MgDevice -AccountEnabled:$false for each device.",
+      "source": "ms-revoke-access",
+      "warning": "Disabled devices can no longer be used to sign in to Entra."
+    },
+    {
+      "id": "end-app-sessions",
+      "group": "people",
+      "title": "End sessions inside each connected app",
+      "where": "In the admin console of every app that the account uses through Entra single sign-on.",
+      "source": "ms-revoke-access",
+      "detail": "Microsoft says the app must end its own session; Entra cannot do it for the app."
+    },
+    {
+      "id": "mail-forwarding",
+      "group": "people",
+      "title": "Remove mailbox forwarding and suspicious inbox rules",
+      "where": "Exchange Online PowerShell: Get-Mailbox (Forwarding* properties) and Get-InboxRule -IncludeHidden.",
+      "source": "ms-compromised-mailbox"
+    },
+    {
+      "id": "admin-roles",
+      "group": "people",
+      "title": "Remove admin roles that should not be there",
+      "where": "Microsoft Entra admin center and Azure: role assignments for the user.",
+      "source": "ms-compromised-mailbox"
+    },
+    {
+      "id": "revoke-consent",
+      "group": "nonhuman",
+      "title": "Revoke permissions granted to suspicious apps",
+      "where": "Microsoft Entra admin center: Enterprise apps > the app > Permissions. Microsoft says permissions on the User consent tab need Microsoft Graph or PowerShell.",
+      "source": "ms-app-permissions"
+    },
+    {
+      "id": "disable-app",
+      "group": "nonhuman",
+      "title": "Disable a malicious app (do not just delete it)",
+      "where": "Microsoft Entra admin center: Enterprise apps > the app > Properties, then turn off sign-in for users.",
+      "source": "ms-app-consent-playbook",
+      "warning": "Everyone who uses that app loses access to it."
+    },
+    {
+      "id": "app-credentials",
+      "group": "nonhuman",
+      "title": "Remove unexpected secrets and certificates on apps and service principals",
+      "where": "Audit logs: Application Management > \"Update application - Certificates and secrets management\", then the app registration and service principal.",
+      "source": "ms-malicious-app-playbook",
+      "warning": "Removing a secret or certificate breaks anything that still uses it. Keep a record of what you remove for the investigation."
+    }
+  ],
+  "ways": [
+    {
+      "id": "password",
+      "group": "people",
+      "title": "Password sign-in",
+      "requires": [
+        [
+          "reset-password",
+          "disable-account"
+        ]
+      ],
+      "source": "ms-revoke-access"
+    },
+    {
+      "id": "refresh-tokens",
+      "group": "people",
+      "title": "Refresh tokens on signed-in apps and devices",
+      "requires": [
+        [
+          "revoke-sessions"
+        ]
+      ],
+      "source": "ms-revoke-access",
+      "clocks": [
+        "access-token"
+      ],
+      "order": [
+        {
+          "first": [
+            "disable-account",
+            "reset-password"
+          ],
+          "then": "revoke-sessions",
+          "why": "Microsoft lists blocking sign-in before revoking sessions. If the old password still works when you revoke, the attacker can sign in again and get new tokens. Block sign-in or reset the password, then revoke sessions again."
+        }
+      ]
+    },
+    {
+      "id": "app-sessions",
+      "group": "people",
+      "title": "Sessions inside connected apps",
+      "requires": [
+        [
+          "end-app-sessions"
+        ],
+        [
+          "revoke-sessions"
+        ]
+      ],
+      "source": "ms-revoke-access",
+      "clocks": [
+        "access-token"
+      ],
+      "detail": "Needs both: the app ends its own session, and Entra stops giving out new tokens."
+    },
+    {
+      "id": "mfa",
+      "group": "people",
+      "title": "MFA methods the attacker added",
+      "requires": [
+        [
+          "reregister-mfa"
+        ]
+      ],
+      "source": "ms-mfa-methods"
+    },
+    {
+      "id": "devices",
+      "group": "people",
+      "title": "Registered devices",
+      "requires": [
+        [
+          "disable-devices"
+        ]
+      ],
+      "source": "ms-revoke-access"
+    },
+    {
+      "id": "forwarding",
+      "group": "people",
+      "title": "Mail forwarding and inbox rules",
+      "requires": [
+        [
+          "mail-forwarding"
+        ]
+      ],
+      "source": "ms-compromised-mailbox"
+    },
+    {
+      "id": "roles",
+      "group": "people",
+      "title": "Admin roles",
+      "requires": [
+        [
+          "admin-roles"
+        ]
+      ],
+      "source": "ms-compromised-mailbox"
+    },
+    {
+      "id": "consent",
+      "group": "nonhuman",
+      "title": "Permissions granted to apps (consent)",
+      "requires": [
+        [
+          "revoke-consent"
+        ]
+      ],
+      "source": "ms-app-permissions"
+    },
+    {
+      "id": "malicious-app",
+      "group": "nonhuman",
+      "title": "A malicious app in the tenant",
+      "requires": [
+        [
+          "disable-app"
+        ]
+      ],
+      "source": "ms-app-consent-playbook"
+    },
+    {
+      "id": "app-credentials",
+      "group": "nonhuman",
+      "title": "Secrets and certificates added to apps",
+      "requires": [
+        [
+          "app-credentials"
+        ]
+      ],
+      "source": "ms-malicious-app-playbook"
+    }
+  ],
+  "clocks": [
+    {
+      "id": "access-token",
+      "title": "Access tokens already issued",
+      "minutes": 120,
+      "startsWith": "revoke-sessions",
+      "default": true,
+      "source": "ms-access-tokens",
+      "note": "Microsoft gives access tokens a default life of 60 to 90 minutes, and 2 hours for clients such as Teams and Microsoft 365 in tenants without Conditional Access. We count 2 hours. Apps that support continuous access evaluation can end access sooner. Check your own token settings."
+    }
+  ],
+  "mistakes": [
+    {
+      "text": "Revoking sessions does not end sessions that apps issued themselves. Each app has to end its own session.",
+      "source": "ms-revoke-access"
+    },
+    {
+      "text": "Access tokens keep working until they expire, usually within the hour, even after you revoke sessions.",
+      "source": "ms-revoke-access"
+    },
+    {
+      "text": "Deleting a malicious app is not enough: it can come back if someone consents again. Microsoft recommends disabling it.",
+      "source": "ms-app-consent-playbook"
+    },
+    {
+      "text": "Permissions that users granted to an app cannot be revoked in the portal. Use Microsoft Graph or PowerShell.",
+      "source": "ms-app-permissions"
+    },
+    {
+      "text": "In a hybrid setup, cloud steps do not change the on-premises password. Microsoft recommends resetting it twice in Active Directory.",
+      "source": "ms-revoke-access"
+    }
+  ],
+  "logs": {
+    "own": {
+      "name": "Microsoft Entra sign-in and audit logs",
+      "source": "ms-entra-signin-logs"
+    },
+    "sentinel": true,
+    "logscale": false
+  }
+}

@@ -1,0 +1,19 @@
+name: Bug
+description: Something on the page does not work.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not include real incident data**: no real account names, key IDs, log extracts or tenant screenshots. Use made-up values such as jane@example.com.
+  - type: textarea
+    id: what
+    attributes: { label: "What happened, and what did you expect?" }
+    validations: { required: true }
+  - type: input
+    id: browser
+    attributes: { label: "Browser, version and device", placeholder: "e.g. Firefox 147 on Windows 11" }
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes: { label: "Steps to show the problem", description: "Use made-up values only." }

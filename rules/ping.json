@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "ping",
+  "name": "Ping Identity",
+  "vendor": "Ping Identity",
+  "coverage": "links",
+  "vendorBox": {
+    "status": "ping-status",
+    "help": "ping-help",
+    "learn": "ping-learn"
+  },
+  "dependsNotes": [],
+  "steps": [],
+  "ways": [],
+  "clocks": [],
+  "mistakes": [],
+  "logs": {
+    "own": null,
+    "sentinel": false,
+    "logscale": false
+  },
+  "missing": "No recommended steps yet. We have not finished checking this vendor's official pages, so KillSwitch gives only the vendor's own links."
+}

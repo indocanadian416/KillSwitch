@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "databricks",
+  "name": "Databricks",
+  "vendor": "Databricks",
+  "coverage": "links",
+  "vendorBox": {
+    "guide": "databricks-guide",
+    "status": "databricks-status",
+    "learn": "databricks-learn"
+  },
+  "dependsNotes": [],
+  "steps": [],
+  "ways": [],
+  "clocks": [],
+  "mistakes": [],
+  "logs": {
+    "own": null,
+    "sentinel": false,
+    "logscale": false
+  },
+  "missing": "No recommended steps yet. We have not finished checking this vendor's official pages, so KillSwitch gives only the vendor's own links."
+}

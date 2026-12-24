@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "id": "keeper",
+  "name": "Keeper",
+  "vendor": "Keeper Security",
+  "coverage": "links",
+  "vendorBox": {
+    "guide": "keeper-guide",
+    "status": "keeper-status",
+    "help": "keeper-help",
+    "learn": "keeper-learn"
+  },
+  "dependsNotes": [],
+  "steps": [],
+  "ways": [],
+  "clocks": [],
+  "mistakes": [],
+  "logs": {
+    "own": null,
+    "sentinel": false,
+    "logscale": false
+  },
+  "missing": "No recommended steps yet. We have not finished checking this vendor's official pages, so KillSwitch gives only the vendor's own links."
+}

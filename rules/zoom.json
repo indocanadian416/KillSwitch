@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "zoom",
+  "name": "Zoom",
+  "vendor": "Zoom",
+  "coverage": "links",
+  "vendorBox": {
+    "guide": "zoom-guide",
+    "news": "zoom-news",
+    "status": "zoom-status"
+  },
+  "dependsNotes": [],
+  "steps": [],
+  "ways": [],
+  "clocks": [],
+  "mistakes": [],
+  "logs": {
+    "own": null,
+    "sentinel": false,
+    "logscale": false
+  },
+  "missing": "No recommended steps yet. We have not finished checking this vendor's official pages, so KillSwitch gives only the vendor's own links."
+}

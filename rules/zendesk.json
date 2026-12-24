@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "zendesk",
+  "name": "Zendesk",
+  "vendor": "Zendesk",
+  "coverage": "links",
+  "vendorBox": {
+    "guide": "zendesk-guide",
+    "status": "zendesk-status",
+    "learn": "zendesk-learn"
+  },
+  "dependsNotes": [],
+  "steps": [],
+  "ways": [],
+  "clocks": [],
+  "mistakes": [],
+  "logs": {
+    "own": null,
+    "sentinel": false,
+    "logscale": false
+  },
+  "missing": "No recommended steps yet. We have not finished checking this vendor's official pages, so KillSwitch gives only the vendor's own links."
+}

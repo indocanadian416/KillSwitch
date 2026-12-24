@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "ad",
+  "name": "Active Directory (on-premises)",
+  "vendor": "Microsoft",
+  "coverage": "links",
+  "vendorBox": {
+    "guide": "ad-guide",
+    "news": "ad-news"
+  },
+  "dependsNotes": [],
+  "steps": [],
+  "ways": [],
+  "clocks": [],
+  "mistakes": [],
+  "logs": {
+    "own": null,
+    "sentinel": false,
+    "logscale": false
+  },
+  "missing": "No recommended steps yet. We have not finished checking this vendor's official pages, so KillSwitch gives only the vendor's own links."
+}

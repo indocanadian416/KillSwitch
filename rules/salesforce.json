@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "salesforce",
+  "name": "Salesforce",
+  "vendor": "Salesforce",
+  "coverage": "links",
+  "vendorBox": {
+    "guide": "salesforce-guide",
+    "status": "salesforce-status",
+    "learn": "salesforce-learn"
+  },
+  "dependsNotes": [],
+  "steps": [],
+  "ways": [],
+  "clocks": [],
+  "mistakes": [],
+  "logs": {
+    "own": null,
+    "sentinel": false,
+    "logscale": false
+  },
+  "missing": "No recommended steps yet. We have not finished checking this vendor's official pages, so KillSwitch gives only the vendor's own links."
+}

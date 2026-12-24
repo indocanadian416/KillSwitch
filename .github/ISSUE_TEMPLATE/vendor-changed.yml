@@ -1,0 +1,20 @@
+name: Vendor behaviour changed
+description: A vendor changed how a product works, or moved or rewrote a page.
+labels: [vendor-change]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not include real incident data**: no real account names, key IDs, log extracts or tenant screenshots. Use made-up values such as jane@example.com.
+  - type: input
+    id: platform
+    attributes: { label: "Platform" }
+    validations: { required: true }
+  - type: input
+    id: link
+    attributes: { label: "Official vendor page or announcement", placeholder: "https://" }
+    validations: { required: true }
+  - type: textarea
+    id: change
+    attributes: { label: "What changed, and which KillSwitch items it affects" }
+    validations: { required: true }

@@ -1,0 +1,202 @@
+{
+  "schema": 1,
+  "id": "okta",
+  "name": "Okta",
+  "vendor": "Okta",
+  "coverage": "partial",
+  "vendorBox": {
+    "guide": "okta-revoke-sessions",
+    "news": "okta-advisories",
+    "status": "okta-status",
+    "help": "okta-support",
+    "learn": "okta-docs"
+  },
+  "dependsNotes": [
+    {
+      "text": "Apps that use Okta for single sign-on may keep their own session after Okta is cleaned up. The Okta pages we read do not say they end.",
+      "source": "okta-revoke-tokens"
+    }
+  ],
+  "steps": [
+    {
+      "id": "reset-password",
+      "group": "people",
+      "title": "Reset the password and sign the user out everywhere",
+      "where": "Okta Admin Console: Directory > People > the user > reset password, and choose to revoke all sessions.",
+      "source": "okta-revoke-sessions"
+    },
+    {
+      "id": "clear-sessions",
+      "group": "people",
+      "title": "Clear sessions and revoke tokens",
+      "where": "Okta Admin Console: Directory > People > the user > More Actions > Clear User Sessions > Clear Sessions & Revoke Tokens.",
+      "source": "okta-revoke-sessions"
+    },
+    {
+      "id": "reset-mfa",
+      "group": "people",
+      "title": "Reset the user's MFA factors",
+      "where": "Okta Admin Console: Directory > People > the user > More Actions > Reset Multifactor.",
+      "source": "okta-reset-mfa",
+      "warning": "Okta says this cannot be undone. The person must enroll their factors again."
+    },
+    {
+      "id": "revoke-api-tokens",
+      "group": "nonhuman",
+      "title": "Revoke API tokens the account created",
+      "where": "Okta Admin Console: Security > API > Tokens.",
+      "source": "okta-api-tokens",
+      "warning": "Integrations that use these tokens stop working. Okta API tokens act with the creator's permissions."
+    },
+    {
+      "id": "event-hooks",
+      "group": "nonhuman",
+      "title": "Review event hooks for endpoints you do not recognise",
+      "where": "Okta Admin Console: event hooks list. Remove hooks that send events to an unknown service.",
+      "source": "okta-event-hooks"
+    },
+    {
+      "id": "identity-providers",
+      "group": "nonhuman",
+      "title": "Review identity providers for ones you did not add",
+      "where": "Okta Admin Console: the Identity Providers page.",
+      "source": "okta-idp"
+    }
+  ],
+  "ways": [
+    {
+      "id": "password",
+      "group": "people",
+      "title": "Password sign-in",
+      "requires": [
+        [
+          "reset-password"
+        ]
+      ],
+      "source": "okta-revoke-sessions"
+    },
+    {
+      "id": "okta-sessions",
+      "group": "people",
+      "title": "Okta sessions in browsers and devices",
+      "requires": [
+        [
+          "clear-sessions",
+          "reset-password"
+        ]
+      ],
+      "source": "okta-revoke-sessions"
+    },
+    {
+      "id": "oauth-tokens",
+      "group": "people",
+      "title": "OAuth access and refresh tokens",
+      "requires": [
+        [
+          "clear-sessions"
+        ]
+      ],
+      "source": "okta-revoke-sessions",
+      "clocks": [
+        "access-token"
+      ]
+    },
+    {
+      "id": "mfa",
+      "group": "people",
+      "title": "MFA factors the attacker enrolled",
+      "requires": [
+        [
+          "reset-mfa"
+        ]
+      ],
+      "source": "okta-reset-mfa"
+    },
+    {
+      "id": "app-sessions",
+      "group": "people",
+      "title": "Sessions inside apps that use Okta sign-in",
+      "requires": [
+        [
+          "clear-sessions"
+        ]
+      ],
+      "source": "okta-revoke-tokens",
+      "unknown": "Not confirmed by Okta. The pages we read do not say whether apps end their own sessions when Okta sessions are cleared. Assume these sessions are still alive and end them in each app."
+    },
+    {
+      "id": "api-tokens",
+      "group": "nonhuman",
+      "title": "Okta API tokens",
+      "requires": [
+        [
+          "revoke-api-tokens"
+        ]
+      ],
+      "source": "okta-api-tokens"
+    },
+    {
+      "id": "event-hooks",
+      "group": "nonhuman",
+      "title": "Event hooks sending data out",
+      "requires": [
+        [
+          "event-hooks"
+        ]
+      ],
+      "source": "okta-event-hooks"
+    },
+    {
+      "id": "identity-providers",
+      "group": "nonhuman",
+      "title": "Identity providers that can sign people in",
+      "requires": [
+        [
+          "identity-providers"
+        ]
+      ],
+      "source": "okta-idp"
+    }
+  ],
+  "clocks": [
+    {
+      "id": "access-token",
+      "title": "Access tokens already issued",
+      "minutes": 60,
+      "startsWith": "clear-sessions",
+      "default": true,
+      "source": "okta-token-lifetime",
+      "note": "Okta lists 60 minutes for access tokens from the Okta org authorization server. Custom authorization servers can set up to 24 hours. Check your access policy."
+    }
+  ],
+  "mistakes": [
+    {
+      "text": "Revoking only an access token leaves its refresh token working. Revoking the refresh token also revokes the access token.",
+      "source": "okta-revoke-tokens"
+    },
+    {
+      "text": "Suspending a user keeps their app and group assignments, and the page does not say it ends sessions. Clear sessions and revoke tokens as well.",
+      "source": "okta-suspend"
+    },
+    {
+      "text": "Okta API tokens renew every time they are used and act with the permissions of the person who created them.",
+      "source": "okta-api-tokens"
+    },
+    {
+      "text": "Access tokens from custom authorization servers can be set to last up to 24 hours.",
+      "source": "okta-token-lifetime"
+    },
+    {
+      "text": "Refresh tokens from the Okta org authorization server last 90 days.",
+      "source": "okta-token-lifetime"
+    }
+  ],
+  "logs": {
+    "own": {
+      "name": "Okta System Log",
+      "source": "okta-system-log"
+    },
+    "sentinel": true,
+    "logscale": false
+  }
+}

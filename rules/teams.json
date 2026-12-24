@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "teams",
+  "name": "Microsoft Teams",
+  "vendor": "Microsoft",
+  "coverage": "links",
+  "vendorBox": {
+    "guide": "teams-guide",
+    "news": "teams-news",
+    "status": "teams-status",
+    "learn": "teams-learn"
+  },
+  "dependsNotes": [
+    {
+      "text": "Microsoft Teams sign-in is controlled by Microsoft Entra. Add \"Microsoft Entra and M365\" and clean it up first.",
+      "source": "ms-revoke-access"
+    }
+  ],
+  "steps": [],
+  "ways": [],
+  "clocks": [],
+  "mistakes": [],
+  "logs": {
+    "own": null,
+    "sentinel": false,
+    "logscale": false
+  },
+  "missing": "No recommended steps yet. We have not finished checking this vendor's official pages, so KillSwitch gives only the vendor's own links."
+}

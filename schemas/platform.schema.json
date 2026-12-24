@@ -1,0 +1,69 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "platform.schema.json",
+  "title": "KillSwitch platform rules",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "id", "name", "vendor", "coverage", "vendorBox", "dependsNotes", "steps", "ways", "clocks", "mistakes", "logs"],
+  "definitions": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "src": { "type": "string", "pattern": "^([a-z0-9][a-z0-9-]*|standard)$" },
+    "text": { "type": "string", "minLength": 3, "maxLength": 600 },
+    "note": { "type": "object", "additionalProperties": false, "required": ["text", "source"], "properties": { "text": { "$ref": "#/definitions/text" }, "source": { "$ref": "#/definitions/src" } } }
+  },
+  "properties": {
+    "schema": { "const": 1 },
+    "id": { "$ref": "#/definitions/id" },
+    "name": { "type": "string", "minLength": 2 },
+    "vendor": { "type": "string", "minLength": 2 },
+    "coverage": { "enum": ["full", "partial", "links"] },
+    "missing": { "type": "string" },
+    "vendorBox": {
+      "type": "object", "additionalProperties": false, "minProperties": 1,
+      "properties": { "guide": { "$ref": "#/definitions/src" }, "news": { "$ref": "#/definitions/src" }, "status": { "$ref": "#/definitions/src" }, "help": { "$ref": "#/definitions/src" }, "learn": { "$ref": "#/definitions/src" } }
+    },
+    "dependsNotes": { "type": "array", "items": { "$ref": "#/definitions/note" } },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["id", "group", "title", "where", "source"],
+        "properties": {
+          "id": { "$ref": "#/definitions/id" }, "group": { "enum": ["people", "nonhuman"] },
+          "title": { "$ref": "#/definitions/text" }, "where": { "$ref": "#/definitions/text" },
+          "detail": { "$ref": "#/definitions/text" }, "warning": { "$ref": "#/definitions/text" },
+          "source": { "$ref": "#/definitions/src" }, "see": { "type": "array", "items": { "$ref": "#/definitions/src" } }
+        }
+      }
+    },
+    "ways": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["id", "group", "title", "requires", "source"],
+        "properties": {
+          "id": { "$ref": "#/definitions/id" }, "group": { "enum": ["people", "nonhuman"] }, "title": { "$ref": "#/definitions/text" },
+          "requires": { "type": "array", "minItems": 1, "items": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/id" } } },
+          "clocks": { "type": "array", "items": { "$ref": "#/definitions/id" } },
+          "order": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["first", "then", "why"],
+            "properties": { "first": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/id" } }, "then": { "$ref": "#/definitions/id" }, "why": { "$ref": "#/definitions/text" }, "onlyIfDone": { "type": "boolean" } } } },
+          "unknown": { "$ref": "#/definitions/text" }, "detail": { "$ref": "#/definitions/text" }, "source": { "$ref": "#/definitions/src" }
+        }
+      }
+    },
+    "clocks": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["id", "title", "minutes", "startsWith", "default", "source", "note"],
+        "properties": { "id": { "$ref": "#/definitions/id" }, "title": { "$ref": "#/definitions/text" }, "minutes": { "type": "integer", "minimum": 1, "maximum": 525600 },
+          "startsWith": { "$ref": "#/definitions/id" }, "default": { "type": "boolean" }, "source": { "$ref": "#/definitions/src" }, "note": { "$ref": "#/definitions/text" } }
+      }
+    },
+    "mistakes": { "type": "array", "maxItems": 5, "items": { "$ref": "#/definitions/note" } },
+    "logs": {
+      "type": "object", "additionalProperties": false, "required": ["own", "sentinel", "logscale"],
+      "properties": {
+        "own": { "oneOf": [{ "type": "null" }, { "type": "object", "required": ["name", "source"], "additionalProperties": false, "properties": { "name": { "type": "string" }, "source": { "$ref": "#/definitions/src" } } }] },
+        "sentinel": { "type": "boolean" }, "logscale": { "type": "boolean" }
+      }
+    }
+  }
+}

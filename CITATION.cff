@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you refer to KillSwitch, please cite it as below."
+title: "KillSwitch"
+abstract: "A free checklist for cutting off a compromised account, with sourced recommended steps, ways back in, token clocks and log proof for 42 platforms."
+type: software
+authors:
+  - alias: indocanadian416
+    given-names: Pratik
+version: 1.0.0
+date-released: 2026-12-24
+license: MIT
+repository-code: "https://github.com/indocanadian416/KillSwitch"
+url: "https://indocanadian416.github.io/KillSwitch/"
+keywords:
+  - incident response
+  - account compromise
+  - checklist

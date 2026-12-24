@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "id": "bitbucket",
+  "name": "Bitbucket",
+  "vendor": "Atlassian",
+  "coverage": "links",
+  "vendorBox": {
+    "guide": "bitbucket-guide",
+    "news": "bitbucket-news",
+    "status": "bitbucket-status",
+    "help": "bitbucket-help",
+    "learn": "bitbucket-learn"
+  },
+  "dependsNotes": [],
+  "steps": [],
+  "ways": [],
+  "clocks": [],
+  "mistakes": [],
+  "logs": {
+    "own": null,
+    "sentinel": false,
+    "logscale": false
+  },
+  "missing": "No recommended steps yet. We have not finished checking this vendor's official pages, so KillSwitch gives only the vendor's own links."
+}

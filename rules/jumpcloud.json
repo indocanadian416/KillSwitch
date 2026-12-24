@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "jumpcloud",
+  "name": "JumpCloud",
+  "vendor": "JumpCloud",
+  "coverage": "links",
+  "vendorBox": {
+    "guide": "jumpcloud-guide",
+    "status": "jumpcloud-status",
+    "help": "jumpcloud-help"
+  },
+  "dependsNotes": [],
+  "steps": [],
+  "ways": [],
+  "clocks": [],
+  "mistakes": [],
+  "logs": {
+    "own": null,
+    "sentinel": false,
+    "logscale": false
+  },
+  "missing": "No recommended steps yet. We have not finished checking this vendor's official pages, so KillSwitch gives only the vendor's own links."
+}

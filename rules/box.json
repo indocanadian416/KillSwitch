@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "id": "box",
+  "name": "Box",
+  "vendor": "Box",
+  "coverage": "links",
+  "vendorBox": {
+    "guide": "box-guide",
+    "status": "box-status",
+    "help": "box-help",
+    "learn": "box-learn"
+  },
+  "dependsNotes": [],
+  "steps": [],
+  "ways": [],
+  "clocks": [],
+  "mistakes": [],
+  "logs": {
+    "own": null,
+    "sentinel": false,
+    "logscale": false
+  },
+  "missing": "No recommended steps yet. We have not finished checking this vendor's official pages, so KillSwitch gives only the vendor's own links."
+}

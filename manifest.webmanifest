@@ -1,0 +1,11 @@
+{
+  "name": "KillSwitch",
+  "short_name": "KillSwitch",
+  "description": "Cut off a compromised account, and show your proof.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [{ "src": "assets/img/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

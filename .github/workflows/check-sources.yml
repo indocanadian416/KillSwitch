@@ -1,0 +1,44 @@
+name: Check sources
+
+# Weekly check that every vendor page still opens and still says what the rules rely on.
+# It saves results only (data/source-status.json), never changes rules, and opens one issue
+# per source that stays broken for two weeks in a row.
+on:
+  schedule:
+    - cron: '37 6 * * 2'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: check-sources
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Check every source (results only)
+        run: python3 scripts/check_sources.py
+      - name: Open or update one issue per broken source
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/source_issues.py
+      - name: Save results only if something changed (or once a month)
+        run: |
+          if git diff --quiet -- data/source-status.json; then
+            echo "No change to save."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/source-status.json
+          git commit -m "Update source check results"
+          git push
