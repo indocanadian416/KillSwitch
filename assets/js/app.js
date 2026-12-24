@@ -33,10 +33,24 @@ function sourceLine(sid, extra) {
   const st = S.status[sid];
   if (st && st.result === 'changed') parts.push(el('span', { class: 'flag flag-danger' }, ` The wording on this page changed (noticed ${st.date}). Check it before relying on this.`));
   if (st && st.result === 'broken') parts.push(el('span', { class: 'flag flag-danger' }, ` This link was broken when last checked (${st.date}).`));
-  if (S.phrase[sid] === true) parts.push(el('span', { class: 'flag flag-ok' }, ' Wording still found today.'));
-  if (S.phrase[sid] === false) parts.push(el('span', { class: 'flag flag-danger' }, ' The wording we rely on was not found today. Check the page.'));
+  const flag = phraseFlag(sid);
+  if (flag) parts.push(flag);
   if (extra) parts.push(extra);
-  return el('p', { class: 'src' }, ...parts);
+  return el('p', { class: 'src', 'data-sid': sid }, ...parts);
+}
+
+function phraseFlag(sid) {
+  if (S.phrase[sid] === true) return el('span', { class: 'flag flag-ok phrase-flag' }, ' Wording still found today.');
+  if (S.phrase[sid] === false) return el('span', { class: 'flag flag-danger phrase-flag' }, ' The wording we rely on was not found today. Check the page.');
+  return null;
+}
+// Add the result beside every link to this source, in place, so focus and typing are never disturbed.
+function showPhrase(sid) {
+  for (const p of document.querySelectorAll('p.src[data-sid]')) {
+    if (p.dataset.sid !== sid || p.querySelector('.phrase-flag')) continue;
+    const flag = phraseFlag(sid);
+    if (flag) p.append(flag);
+  }
 }
 
 // In the browser, re-check wording for pages with an open copy on raw.githubusercontent.com.
@@ -50,8 +64,7 @@ async function phraseCheck(sids) {
       const r = await fetch(s.raw, { cache: 'no-cache', credentials: 'omit', referrerPolicy: 'no-referrer' });
       if (!r.ok) { delete S.phrase[sid]; continue; }
       S.phrase[sid] = norm(await r.text()).includes(norm(s.phrase));
-      S.sig[s.platformHint] = null;
-      renderPlatform(s.platformHint, true);
+      showPhrase(sid);
     } catch { delete S.phrase[sid]; }
   }
 }
@@ -110,7 +123,7 @@ async function addPlatform(id) {
   const sec = document.getElementById(`pf-${id}`);
   if (sec) { sec.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); sec.querySelector('h2')?.focus({ preventScroll: true }); }
   const p = S.platforms[id];
-  if (p && !p.failed) phraseCheck(collectSources(p).map((sid) => { if (S.sources[sid]) S.sources[sid].platformHint = id; return sid; }));
+  if (p && !p.failed) phraseCheck(collectSources(p));
 }
 
 function removePlatform(id) {

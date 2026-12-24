@@ -303,3 +303,20 @@ test('works offline once loaded', async ({ page, context, browserName }) => {
   await expect(page.locator('#pf-stripe')).toBeVisible();
   await context.setOffline(false);
 });
+
+test('live wording check marks found and missing phrases in place, and stays silent on failure', async ({ page }) => {
+  const sources = JSON.parse(readFileSync(new URL('../../rules/sources.json', import.meta.url))).sources;
+  const revoke = sources.find((s) => s.id === 'ms-revoke-access');
+  const tokens = sources.find((s) => s.id === 'ms-access-tokens');
+  await page.route('https://raw.githubusercontent.com/**', (route) => {
+    const url = route.request().url();
+    if (url === revoke.raw) return route.fulfill({ status: 200, body: `intro ${revoke.phrase} more` });
+    if (url === tokens.raw) return route.fulfill({ status: 200, body: 'this page was rewritten' });
+    return route.fulfill({ status: 503, body: '' });
+  });
+  await open(page);
+  await add(page, 'entra');
+  await expect(page.locator('#pf-entra p.src[data-sid="ms-revoke-access"] .flag-ok').first()).toContainText('Wording still found today');
+  await expect(page.locator('#pf-entra p.src[data-sid="ms-access-tokens"] .flag-danger').first()).toContainText('was not found today');
+  await expect(page.locator('#pf-entra p.src[data-sid="ms-cae"] .phrase-flag')).toHaveCount(0);
+});
