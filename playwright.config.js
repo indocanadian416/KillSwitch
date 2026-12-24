@@ -16,7 +16,8 @@ export default defineConfig({
   workers: process.env.CI ? 2 : 2,
   expect: { timeout: 10000 },
   reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',
-  use: { baseURL: 'http://127.0.0.1:4173/KillSwitch/', trace: 'on-first-retry' },
+  // Service workers are blocked so network stubs always apply; the offline test turns them back on.
+  use: { baseURL: 'http://127.0.0.1:4173/KillSwitch/', trace: 'on-first-retry', serviceWorkers: 'block' },
   webServer: { command: 'node scripts/serve.mjs 4173', url: 'http://127.0.0.1:4173/KillSwitch/', reuseExistingServer: !process.env.CI },
   projects: all.filter((p) => only.includes(p.name)),
 });

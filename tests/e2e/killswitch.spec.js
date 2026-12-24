@@ -289,6 +289,8 @@ test.describe('without JavaScript', () => {
   });
 });
 
+test.describe('offline', () => {
+  test.use({ serviceWorkers: 'allow' });
 test('works offline once loaded', async ({ page, context, browserName }) => {
   test.skip(browserName !== 'chromium', 'Service worker offline mode is checked in Chromium only.');
   await page.goto('./');
@@ -302,6 +304,7 @@ test('works offline once loaded', async ({ page, context, browserName }) => {
   await page.selectOption('#more', 'stripe');
   await expect(page.locator('#pf-stripe')).toBeVisible();
   await context.setOffline(false);
+});
 });
 
 test('live wording check marks found and missing phrases in place, and stays silent on failure', async ({ page }) => {
