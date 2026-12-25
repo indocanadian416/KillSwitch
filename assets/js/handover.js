@@ -23,8 +23,6 @@ export function buildNote(m, now, timeZone) {
   L.push(`Created: ${t(now)}`);
   L.push(`Time zone: ${timeZone || 'local time'}`);
   L.push(`Current status: ${h.text}${counts.total ? ` (${summaryLine(counts)})` : ''}`);
-  L.push(`Account: ${m.account ? m.account : 'not entered'}`);
-  L.push(`Key or app ID: ${m.keyId ? m.keyId : 'not entered'}`);
   L.push('');
   L.push(SHORT_NOTICE);
   L.push('Status "Closed by your checks" means the person using KillSwitch confirmed it. KillSwitch does not confirm anything.');

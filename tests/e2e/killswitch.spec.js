@@ -157,21 +157,25 @@ test('proof checks fail on their own: log behind, connector unsure, window too e
   await expect(page.locator('#proof-okta .proof-checks .bad')).toContainText('starts after your first step');
 });
 
-test('searches fill the account safely and are marked not tested', async ({ page }) => {
+test('searches use placeholders and are marked not tested', async ({ page }) => {
   await open(page);
-  await page.fill('#account', 'o\'brien"; <img src=x>@example.com');
-  await add(page, 'entra');
-  await page.selectOption('#src-entra', 'sentinel');
-  const code = page.locator('#proof-entra pre code').nth(1);
-  await expect(code).toContainText('"obrienimgsrc=x@example.com"');
-  await expect(page.locator('#proof-entra')).toContainText('have not been run against live logs');
-  await expect(page.locator('#proof-entra')).toContainText('not tested');
-  await expect(page.locator('img[src="x"]')).toHaveCount(0);
+  await add(page, 'aws');
+  await page.selectOption('#src-aws', 'sentinel');
+  await expect(page.locator('#proof-aws pre code').nth(1)).toContainText('"ACCOUNT"');
+  await expect(page.locator('#proof-aws pre code').nth(2)).toContainText('"KEY_OR_APP_ID"');
+  await expect(page.locator('#proof-aws')).toContainText('Replace ACCOUNT and KEY_OR_APP_ID');
+  await expect(page.locator('#proof-aws')).toContainText('have not been run against live logs');
+  await expect(page.locator('#proof-aws')).toContainText('not tested');
+});
+
+test('the page never asks for account names, key IDs or secrets', async ({ page }) => {
+  await open(page);
+  await expect(page.locator('input[type="text"], input:not([type]), textarea')).toHaveCount(0);
+  await expect(page.locator('#account, #keyid')).toHaveCount(0);
 });
 
 test('Copy and Print give the identical note', async ({ page }) => {
   await open(page);
-  await page.fill('#account', 'jane@example.com');
   await add(page, 'google');
   await add(page, 'box');
   await page.click('#sw-google-reset-password');
@@ -180,33 +184,22 @@ test('Copy and Print give the identical note', async ({ page }) => {
   await page.click('#print-note-btn');
   const printed = await page.locator('#print-note').textContent();
   expect(printed).toBe(copied);
-  expect(copied).toContain('Account: jane@example.com');
+  expect(copied).not.toContain('Account:');
   expect(copied).toMatch(/\(2026-12-24 12:00 UTC\)/);
   expect(copied).toContain('https://knowledge.workspace.google.com/');
-});
-
-test('secret guard clears secrets and explains why', async ({ page }) => {
-  await open(page);
-  await page.fill('#keyid', ['gh', 'p_', 'abcdefghijklmnopqrstuvwxyz0123456789'].join(''));
-  await expect(page.locator('#keyid')).toHaveValue('');
-  await expect(page.locator('#keyid-err')).toContainText('looks like a password, key or token');
-  await page.fill('#keyid', 'AKIAIOSFODNN7EXAMPLE');
-  await expect(page.locator('#keyid')).toHaveValue('AKIAIOSFODNN7EXAMPLE');
-  await expect(page.locator('#keyid-err')).toBeEmpty();
 });
 
 test('nothing entered leaves the tab: no storage, cookies, URL changes or outside requests', async ({ page, context }) => {
   const hosts = new Set();
   page.on('request', (r) => hosts.add(new URL(r.url()).host));
   await open(page);
-  await page.fill('#account', 'jane@example.com');
   await add(page, 'github');
   await page.click('#sw-github-change-password');
   await page.selectOption('#src-github', 'sentinel');
   const state = await page.evaluate(() => ({ ls: localStorage.length, ss: sessionStorage.length, url: location.href }));
   expect(state.ls).toBe(0);
   expect(state.ss).toBe(0);
-  expect(state.url).not.toContain('jane');
+  expect(state.url).toBe(new URL('./', page.url()).href);
   expect(await context.cookies()).toEqual([]);
   for (const h of hosts) expect(['127.0.0.1:4173', 'raw.githubusercontent.com']).toContain(h);
 });

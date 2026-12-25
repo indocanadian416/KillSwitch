@@ -1,7 +1,7 @@
 // KillSwitch page. Everything the visitor enters stays in this tab's memory only:
 // nothing is written to storage, cookies, the address bar or any log.
 import { el, clear, icon } from './dom.js';
-import { evaluatePlatform, countStates, headline, summaryLine, checkProof, isStale, fillQuery, cleanForQuery, looksLikeSecret, LABELS } from './engine.js';
+import { evaluatePlatform, countStates, headline, summaryLine, checkProof, isStale, fillQuery, LABELS } from './engine.js';
 import { fmtBoth, fmtUTC, toInput, fromInput, duration, zoneName } from './time.js';
 import { buildNote, coverageLabel, SHORT_NOTICE } from './handover.js';
 import { TICK_MS, FRESHNESS_MINUTES } from './config.js';
@@ -12,7 +12,7 @@ const $ = (s) => document.querySelector(s);
 const S = {
   meta: {}, list: [], sources: {}, queries: null, status: {},
   platforms: {}, selected: [], steps: {}, proof: {}, proofDraft: {}, suspicious: {}, queriesUsed: {},
-  account: '', keyId: '', phrase: {}, sig: {},
+  phrase: {}, sig: {},
 };
 const FEATURED = ['entra', 'okta', 'github', 'aws', 'google'];
 const BOX = [['guide', 'Response guide'], ['news', 'Latest security news'], ['status', 'Service status'], ['help', 'Get help'], ['learn', 'Learn more']];
@@ -269,7 +269,8 @@ function renderProof(pid, p) {
   const first = steps.length ? Math.min(...steps) : null; const last = steps.length ? Math.max(...steps) : null;
   const ws = Number.isFinite(d.windowStart) ? d.windowStart : (first ? first - 3600000 : NaN);
   const we = Number.isFinite(d.windowEnd) ? d.windowEnd : NaN;
-  const vals = { account: S.account, keyId: S.keyId, start: Number.isFinite(ws) ? ws : now() - 86400000, end: Number.isFinite(we) ? we : now() };
+  // Searches carry the placeholders ACCOUNT and KEY_OR_APP_ID; teams fill them in their own tool.
+  const vals = { account: '', keyId: '', start: Number.isFinite(ws) ? ws : now() - 86400000, end: Number.isFinite(we) ? we : now() };
   const searchBox = el('div', { class: 'searches' });
   const src = d.source;
   if (src === 'own' && q.own) {
@@ -280,9 +281,9 @@ function renderProof(pid, p) {
   } else if (src === 'sentinel' && q.sentinel) {
     const s = q.sentinel;
     searchBox.append(el('p', { class: 'warning' }, 'These searches have not been run against live logs. Check them before you rely on the results.'),
-      el('p', {}, el('strong', {}, 'Requires: '), s.requires));
+      el('p', {}, el('strong', {}, 'Requires: '), s.requires),
+      el('p', {}, 'Replace ACCOUNT and KEY_OR_APP_ID with the real values in your own tool. KillSwitch never asks for them.'));
     for (const c of [s.arrival, ...s.checks]) {
-      if (c.needsKeyId && !S.keyId) continue;
       const text = fillQuery(c.query, vals);
       searchBox.append(el('div', { class: 'query' }, el('h5', {}, c.title, c.tested ? '' : ' · not tested'), el('pre', { tabindex: '0' }, el('code', {}, text)),
         el('button', { type: 'button', class: 'btn btn-small', onclick: (e) => copyText(text, e.target) }, 'Copy search')));
@@ -292,7 +293,6 @@ function renderProof(pid, p) {
   } else if (src === 'logscale') {
     searchBox.append(el('p', { class: 'warning' }, S.queries.logscaleNote));
   }
-  if (cleanForQuery(S.account).changed || cleanForQuery(S.keyId).changed) searchBox.prepend(el('p', { class: 'muted' }, 'Some characters were removed from the account or ID so they cannot change the searches.'));
 
   const field = (id, label, value, key) => el('div', { class: 'field' }, el('label', { for: id }, label),
     el('input', { id, type: 'datetime-local', value: Number.isFinite(value) ? toInput(value) : '', onchange: (e) => { d[key] = fromInput(e.target.value); d.checks = []; renderPlatform(pid); } }),
@@ -419,28 +419,6 @@ function flash(btn, msg) {
 }
 function fillPrint() { $('#print-note').textContent = noteText(); }
 
-// ---------------------------------------------------------------- inputs with the secret guard
-let guardTimer = null;
-function guardInput(input, key, errId, allowKeyIds) {
-  input.addEventListener('input', () => {
-    const v = input.value;
-    const err = document.getElementById(errId);
-    const looks = looksLikeSecret(v) && !(allowKeyIds && /^(AKIA|ASIA)[A-Z0-9]{16}$/.test(v.trim()));
-    if (looks) {
-      input.value = '';
-      S[key] = '';
-      err.textContent = 'That looks like a password, key or token, so it was cleared. KillSwitch never needs a secret. Enter an account name or an ID instead.';
-      input.setAttribute('aria-invalid', 'true');
-    } else {
-      S[key] = v.trim();
-      err.textContent = '';
-      input.removeAttribute('aria-invalid');
-    }
-    clearTimeout(guardTimer);
-    guardTimer = setTimeout(() => { for (const id of S.selected) renderPlatform(id); }, 250);
-  });
-}
-
 // ---------------------------------------------------------------- start
 async function start() {
   document.documentElement.classList.add('js');
@@ -451,8 +429,6 @@ async function start() {
   S.queries = queries;
   try { const st = await getJSON('data/source-status.json'); S.status = st.sources || {}; } catch { S.status = {}; }
   $('#more').addEventListener('change', (e) => { const v = e.target.value; e.target.value = ''; if (v) addPlatform(v); });
-  guardInput($('#account'), 'account', 'account-err', false);
-  guardInput($('#keyid'), 'keyId', 'keyid-err', true);
   $('#copy-note').addEventListener('click', (e) => copyText(noteText(), e.currentTarget));
   $('#print-note-btn').addEventListener('click', () => { fillPrint(); window.print(); });
   window.addEventListener('beforeprint', fillPrint);

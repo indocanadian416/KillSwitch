@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { evaluatePlatform, evaluateWay, countStates, headline, checkProof, isStale, fillQuery, cleanForQuery, looksLikeSecret } from '../../assets/js/engine.js';
+import { evaluatePlatform, evaluateWay, countStates, headline, checkProof, isStale, fillQuery, cleanForQuery } from '../../assets/js/engine.js';
 
 const rules = (id) => JSON.parse(readFileSync(new URL(`../../rules/${id}.json`, import.meta.url), 'utf8'));
 const NOW = Date.parse(JSON.parse(readFileSync(new URL('../fixtures/clock.json', import.meta.url))).now);
@@ -183,16 +183,6 @@ test('query filling removes quotes and symbols from the account name', () => {
 test('empty account and key use visible placeholders', () => {
   const out = fillQuery('"{account}" "{keyId}"', { account: '', keyId: '', start: NOW, end: NOW });
   assert.equal(out, '"ACCOUNT" "KEY_OR_APP_ID"');
-});
-
-test('secret guard rejects passwords, keys and tokens, and allows names and IDs', () => {
-  // Fake values, built at run time so secret scanners do not flag this file.
-  const j = (...p) => p.join('');
-  const bad = ['password: hunter2', j('gh', 'p_', 'abcdefghijklmnopqrstuvwxyz0123456789'), j('github', '_pat_', '11ABCDEFG0123456789_abcdefghijklmnop'), j('xo', 'xb-', '1234567890-abcdefghij'),
-    j('eyJhbGciOiJIUzI1NiJ9', '.', 'eyJzdWIiOiIxMjM0NTY3ODkwIn0.sig'), j('-----BEGIN RSA ', 'PRIVATE KEY-----'), j('wJalrXUtnFEMI/K7MDENG/', 'bPxRfiCYEXAMPLEKEY'), j('sk', '_live_', 'abcdefghijklmn'), 'api_key=abc'];
-  for (const b of bad) assert.equal(looksLikeSecret(b), true, b);
-  const good = ['jane.doe@example.com', 'AKIAIOSFODNN7EXAMPLE', 'arn:aws:iam::123456789012:user/jane', '00u1a2b3c4d5e6f7g8h9', 'Jane O\'Brien', 'svc-backup', '3f2c1a4e-5b6d-4e7f-8a9b-0c1d2e3f4a5b'];
-  for (const g of good) assert.equal(looksLikeSecret(g), false, g);
 });
 
 test('90-day warning: a rule checked more than 90 days ago is stale', () => {

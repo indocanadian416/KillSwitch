@@ -17,12 +17,12 @@ KillSwitch is a free, single-page checklist for the first hours after an account
 - **Ways back in**, each tracked on three points: action done, token clock, proof verified. States: Open, Partly open, Unknown, Running out, Needs proof, Closed by your checks.
 - **Unsafe order warnings**, for example revoking AWS role sessions while the user's keys still work.
 - **Proof gate** with four checks: the query window covers every step; the newest log entry is within 60 minutes of the window end; the log connector is confirmed healthy; nothing unexpected was found.
-- **Log searches** for Microsoft Sentinel (KQL) and each platform's own log, with the account, key ID and UTC window filled in. These searches have not been run against live logs.
+- **Log searches** for Microsoft Sentinel (KQL) and each platform's own log, with the UTC window filled in and placeholders for the account and key ID, so no real names are ever typed into the page. These searches have not been run against live logs.
 - **Handover note**: Copy and Print give the same text, with local and UTC times and every vendor page used.
 
 ## Privacy
 
-Nothing you type leaves the tab. There is no server, no analytics, no cookies and no storage. Closing or reloading the tab clears everything. The only outside request the page makes is to `raw.githubusercontent.com`, to re-check the wording of Microsoft and GitHub documentation pages. That request contains nothing you entered. A secret guard clears anything that looks like a password, key or token.
+KillSwitch never asks for account names, key IDs or secrets. The only things you enter are switch times and proof details, and nothing you enter leaves the tab. There is no server, no analytics, no cookies and no storage. Closing or reloading the tab clears everything. The only outside request the page makes is to `raw.githubusercontent.com`, to re-check the wording of Microsoft and GitHub documentation pages. That request contains nothing you entered.
 
 ## Coverage
 

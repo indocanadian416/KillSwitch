@@ -180,26 +180,3 @@ export function fillQuery(template, { account, keyId, start, end }) {
     .replaceAll('{start}', new Date(start).toISOString())
     .replaceAll('{end}', new Date(end).toISOString());
 }
-
-// Reject text that looks like a password, key or token. KillSwitch never needs one.
-const SECRET_PATTERNS = [
-  /-----BEGIN [A-Z ]*PRIVATE KEY-----/,
-  /\bgh[pousr]_[A-Za-z0-9]{20,}/,
-  /\bgithub_pat_[A-Za-z0-9_]{20,}/,
-  /\bxox[abposr]-[A-Za-z0-9-]{10,}/,
-  /\beyJ[A-Za-z0-9_-]{8,}\.eyJ[A-Za-z0-9_-]{8,}/,
-  /\bAIza[0-9A-Za-z_-]{30,}/,
-  /\bsk_(live|test)_[A-Za-z0-9]{10,}/,
-  /(password|passwd|pwd|secret|token|api[_-]?key)\s*[:=]/i,
-];
-export function looksLikeSecret(value) {
-  const v = String(value || '').trim();
-  if (!v) return false;
-  if (SECRET_PATTERNS.some((r) => r.test(v))) return true;
-  // Long unbroken strings that mix letters, digits and symbols are usually secrets.
-  for (const word of v.split(/\s+/)) {
-    if (word.length >= 32 && /[a-z]/.test(word) && /[A-Z]/.test(word) && /[0-9]/.test(word)) return true;
-    if (word.length >= 40 && /[A-Za-z]/.test(word) && /[0-9]/.test(word) && /[+/=_-]/.test(word)) return true;
-  }
-  return false;
-}

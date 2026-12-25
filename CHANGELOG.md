@@ -2,6 +2,11 @@
 
 All notable changes to KillSwitch are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Removed
+- The account name and key ID boxes, and the secret guard that checked them. KillSwitch no longer asks for any identifying details; log searches show the placeholders `ACCOUNT` and `KEY_OR_APP_ID` instead.
+
 ## [1.0.0] - 2026-12-24
 
 ### Added

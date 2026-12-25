@@ -42,12 +42,11 @@ test('durations read plainly', () => {
   assert.equal(duration(95 * MIN), '1 h 35 min');
 });
 
-test('handover note: empty account says "not entered" and lists vendor pages with full URLs and dates', () => {
+test('handover note lists steps, clocks and vendor pages with full URLs and dates, and no account details', () => {
   const m = model(['entra', 'slack']);
   m.steps.entra = { 'disable-account': { done: true, at: NOW - 40 * MIN }, 'revoke-sessions': { done: true, at: NOW - 30 * MIN } };
   const t = buildNote(m, NOW, 'America/Toronto');
-  assert.match(t, /Account: not entered/);
-  assert.match(t, /Key or app ID: not entered/);
+  assert.doesNotMatch(t, /Account:|Key or app ID:/);
   assert.match(t, /\[x\] Block sign-in for the account - done 2026-12-24 06:20 EST \(2026-12-24 11:20 UTC\)/);
   assert.match(t, /Running out: Refresh tokens/);
   assert.match(t, /Clock "Access tokens already issued": 1 h 30 min left, ends 2026-12-24 08:30 EST/);
@@ -58,13 +57,12 @@ test('handover note: empty account says "not entered" and lists vendor pages wit
 });
 
 test('handover note includes proof details, unsafe-order reasons and suspicious activity', () => {
-  const m = model(['aws'], { account: 'jane', keyId: 'AKIAIOSFODNN7EXAMPLE' });
+  const m = model(['aws']);
   m.steps.aws = { 'revoke-role-sessions': { done: true, at: NOW - 100 * MIN }, 'deactivate-keys': { done: true, at: NOW - 90 * MIN } };
   m.proofDraft.aws = { sourceName: 'AWS CloudTrail', windowStart: NOW - 120 * MIN, windowEnd: NOW - 5 * MIN, newestEntry: NOW - 6 * MIN, connector: 'unsure', checks: [{ id: 'connector', ok: false, text: '"Not sure" does not pass.' }] };
   m.suspicious.aws = true;
   const t = buildNote(m, NOW, 'UTC');
   assert.match(t, /Current status: Activity found\. They may still be inside/);
-  assert.match(t, /Account: jane/);
   assert.match(t, /Partly open: Sessions of roles the user assumed - done in an unsafe order/);
   assert.match(t, /Connector healthy: Not sure/);
   assert.match(t, /Check not passed: "Not sure" does not pass\./);

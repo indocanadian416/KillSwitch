@@ -20,6 +20,6 @@ Every log source has an "Is the log arriving?" check that returns the newest `Ti
 
 CrowdStrike's LogScale documentation could not be opened for automated reading, so KillSwitch gives no CQL searches, tags or parser names. The page tells LogScale users to search for the account and window themselves and record what they checked.
 
-## Safe filling
+## Placeholders
 
-The account and key ID are reduced to letters, digits and `@ . _ + - : / =` before they go into a search, so quotes and pipes cannot change the query. The page says when characters were removed. Times are filled in as UTC.
+KillSwitch never asks for the account name or key ID. Searches contain the placeholders `ACCOUNT` and `KEY_OR_APP_ID`; replace them in your own tool. The query window is filled in as UTC from the times of your steps.
